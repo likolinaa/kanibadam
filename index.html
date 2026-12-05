@@ -80,6 +80,15 @@ section{padding:clamp(64px,9vw,140px) var(--pad)}
 .head{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:40px;align-items:end;margin-bottom:clamp(30px,4vw,56px)}
 .head p{color:var(--ink2)}
 
+/* почему мы */
+.why{padding-bottom:0}
+.why3{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.why3 article{padding:28px clamp(18px,2.4vw,36px) 8px 0;border-left:1px solid var(--line);padding-left:clamp(18px,2.4vw,36px)}
+.why3 article:first-child{border-left:0;padding-left:0}
+.why3 h3{font:500 15px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--apricot-d);margin-bottom:16px}
+.why3 p{font:400 clamp(21px,2vw,30px)/1.22 var(--disp);letter-spacing:-.015em}
+.why3 .q{font-size:12px;letter-spacing:.02em}
+
 /* ассортимент */
 .goods{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
 .good{position:relative;border-radius:14px;overflow:hidden;color:#fff;min-height:340px;display:flex;align-items:flex-end;grid-column:span 4}
@@ -195,6 +204,10 @@ footer .big{font:400 26px/1.3 var(--disp);color:#fff}
   .good.big{grid-column:span 12;grid-row:auto;min-height:440px}
   .make figure,.card{position:static}
 }
+@media (max-width:820px){
+  .why3{grid-template-columns:1fr}
+  .why3 article,.why3 article:first-child{border-left:0;padding:22px 0 18px;border-bottom:1px solid var(--line)}
+}
 @media (max-width:640px){
   body{font-size:16px}
   .draft{flex-direction:column;align-items:flex-start;gap:8px;font-size:12px}
@@ -244,12 +257,24 @@ footer .big{font:400 26px/1.3 var(--disp);color:#fff}
   </div>
   <div class="facts matte">
     <div><strong>20 лет</strong><span>на рынке сухофруктов</span></div>
-    <div><strong>4 страны</strong><span>Таджикистан, Россия, Узбекистан, Беларусь</span></div>
+    <div><strong>5 стран</strong><span>Таджикистан, Россия, Узбекистан, Беларусь, Турция</span></div>
     <div><strong>Свои сады и производство</strong><span>сушка, фумигация, мойка и упаковка</span></div>
     <div><strong>HACCP, ISO 22000</strong><span>система безопасности пищевой продукции <span class="q">копии сертификатов</span></span></div>
   </div>
 </div>
 
+
+<section class="why" id="why">
+  <div class="head rv">
+    <h2>Почему берут у нас</h2>
+    <p>Три причины, по которым покупатели в России, Беларуси, Узбекистане и Турции работают с нами.</p>
+  </div>
+  <div class="why3">
+    <article class="rv"><h3>Цена</h3><p>Держим цену на уровне поставщиков из Узбекистана и Китая. <span class="q">цены по сортам</span></p></article>
+    <article class="rv"><h3>Качество</h3><p>Качество выше: плоды из своих садов, мойка и сортировка на своём производстве.</p></article>
+    <article class="rv"><h3>Сорта</h3><p>Выращиваем местные сорта, которых нет больше нигде в мире. <span class="q">названия сортов</span></p></article>
+  </div>
+</section>
 
 <section id="goods">
   <div class="head rv">
@@ -312,7 +337,7 @@ footer .big{font:400 26px/1.3 var(--disp);color:#fff}
   <div class="grid">
     <div class="txt rv">
       <h2>Канибадам, Согдийская область</h2>
-      <p>Город стоит на севере Таджикистана, в Ферганской долине. Отсюда мы возим сухофрукты в Россию, Беларусь и Узбекистан.</p>
+      <p>Город стоит на севере Таджикистана, в Ферганской долине. Отсюда мы возим сухофрукты в Россию, Беларусь, Узбекистан и Турцию.</p>
       <p>У нас свои сады и свои фермеры.</p>
       <p><span class="q">площадь садов</span><span class="q">площадь производства</span><span class="q">объём в год</span></p>
     </div>
