@@ -97,7 +97,7 @@ section{padding:clamp(64px,9vw,140px) var(--pad)}
 .good::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,16,20,0) 30%,rgba(30,16,20,.82) 100%)}
 .good .t{position:relative;z-index:2;padding:22px 24px 24px;width:100%}
 .good h3{font-size:clamp(28px,3vw,46px);margin-bottom:6px}
-.good.big h3{font-size:clamp(44px,6vw,96px);font-weight:400}
+.good.big h3{font-size:clamp(28px,3vw,46px);font-weight:400}
 .good p{font-size:15px;opacity:.92;margin-bottom:10px}
 .good .q{color:#fff;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .good .ask{position:absolute;z-index:3;top:16px;right:16px;text-decoration:none;color:#fff;font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(28px) saturate(1.15);backdrop-filter:blur(28px) saturate(1.15);border:1px solid rgba(255,255,255,.16);opacity:0;transform:translateY(-6px);transition:opacity .35s ease,transform .35s ease,background .2s ease}
@@ -225,6 +225,76 @@ footer .big{font:400 26px/1.3 var(--disp);color:#fff}
 }
 @media (prefers-reduced-motion:reduce){
   .hero h1,.hero .foot,.tick div{animation:none}.hero .fw,.hero .fw img{transition:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}
+}
+
+/* ===== телефон: отдельная сборка, большой экран не затрагивает ===== */
+.mbar{display:none}
+@media (max-width:640px){
+  section{padding:56px var(--pad)}
+  .head{margin-bottom:24px}
+  h2{font-size:38px;letter-spacing:-.03em}
+
+  /* первый экран */
+  .hero{height:100svh;min-height:620px;max-height:900px;--fh:min(320px,76vw,38vh)}
+  .hero::before{content:"";position:absolute;left:50%;top:47%;width:140vw;height:140vw;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(238,138,30,.2),rgba(238,138,30,0) 70%);z-index:1;pointer-events:none}
+  .hero .fw{top:47%;width:min(98vw,calc(var(--fh)*1.3))}
+  .hero h1{top:calc(47% - var(--fh)/2 - 58px);font-size:8.7vw;line-height:.9}
+  .hero h1 span:first-child{font-size:13.1vw;letter-spacing:-.04em}
+  .hero .name{top:calc(47% + var(--fh)/2 + 18px);font-size:13px}
+  .hero .dots{top:calc(47% + var(--fh)/2 + 46px)}
+  .hero .dots i{width:30px;height:3px;border-radius:3px}
+  .hero .foot{bottom:98px}
+  .hero .lead{font-size:15px;line-height:1.45;margin:0 auto;max-width:30ch}
+  .hero .cta{display:none}
+
+  /* нижняя панель с кнопкой */
+  .mbar{display:flex;gap:8px;position:fixed;z-index:70;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:8px;border-radius:99px;background:rgba(20,10,13,.5);-webkit-backdrop-filter:blur(28px) saturate(1.2);backdrop-filter:blur(28px) saturate(1.2);border:1px solid rgba(255,255,255,.12);transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+  .mbar.off{transform:translateY(140%);opacity:0}
+  .mbar .btn{flex:1;text-align:center;padding:14px 16px;font-size:15px}
+  .mbar .btn.ghost{flex:0 0 auto;padding:14px 18px}
+  footer{padding-bottom:110px}
+  .top.s{background:rgba(20,10,13,.74)}
+
+  /* факты: сетка два на два */
+  .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .facts div{min-width:0;overflow-wrap:anywhere;padding:22px 14px 22px var(--pad);border-left:0;border-top:1px solid var(--line)}
+  .facts div:nth-child(-n+2){border-top:0}
+  .facts div:nth-child(even){border-left:1px solid var(--line);padding-left:16px}
+  .facts strong{font-size:23px;line-height:1.05;margin-bottom:6px;hyphens:auto}
+  .facts span{font-size:13px;line-height:1.35;display:block}
+
+  /* ленты, которые листаются пальцем */
+  .why3,.goods,.place .pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*var(--pad));padding:0 var(--pad) 6px;scroll-padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .why3::-webkit-scrollbar,.goods::-webkit-scrollbar,.place .pics::-webkit-scrollbar{display:none}
+  .why3 .rv,.goods .rv,.place .pics .rv{opacity:1;transform:none}
+
+  .why{padding-bottom:8px}
+  .why3{border-top:0}
+  .why3 article,.why3 article:first-child{flex:0 0 80%;scroll-snap-align:start;background:var(--ink);color:#fff;border:0;border-radius:20px;padding:22px 22px 26px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+  .why3 h3{color:#FFC078;margin-bottom:28px}
+  .why3 p{font-size:23px;line-height:1.18}
+  .why3 .q{color:#FFC078;border-color:rgba(255,192,120,.6);background:none}
+
+  .good,.good.big,.good.wide{flex:0 0 82%;min-height:112vw;scroll-snap-align:start;border-radius:22px}
+  .good h3,.good.big h3{font-size:38px;font-weight:400}
+  .good .t{padding:22px 20px 22px}
+  .good .ask{top:14px;right:14px}
+
+  .tick{padding-bottom:40px}
+  .tick span{font-size:64px}
+
+  .make figure img{aspect-ratio:4/3;border-radius:20px}
+  .steps li{grid-template-columns:44px 1fr;padding:20px 0}
+  .steps li::before{font-size:34px}
+  .steps h3{font-size:23px}
+
+  .place .pics figure{flex:0 0 82%;scroll-snap-align:start}
+  .place .pics figure img,.place figure:last-child img{aspect-ratio:4/5;border-radius:20px}
+  .place .txt p{font-size:17px}
+
+  .rows dt{font-size:20px}
+  .batch .card{border-radius:22px;padding:22px}
+  .total{font-size:64px}
 }
 </style>
 </head>
@@ -388,6 +458,8 @@ footer .big{font:400 26px/1.3 var(--disp);color:#fff}
   </div>
 </section>
 </main>
+
+<div class="mbar" id="mbar"><a class="btn" href="#batch">Запросить цены</a><a class="btn ghost" href="https://wa.me/77070395167">WhatsApp</a></div>
 <footer>
   <div class="grid">
     <h2>Канибадам</h2>
@@ -449,6 +521,11 @@ if(!calm&&matchMedia("(hover:hover)").matches)hero.addEventListener("pointermove
 const him=[...document.querySelectorAll("#stage img")],hd=[...document.querySelectorAll("#hdots i")],hn=document.getElementById("hname");let hk=0;
 function hshow(n){him[hk].classList.remove("on");hd[hk].classList.remove("on");hk=n;him[hk].classList.add("on");hd[hk].classList.add("on");hn.textContent=him[hk].dataset.n;}
 if(!calm)setInterval(()=>hshow((hk+1)%him.length),2600);
+let tx=null;const hs=document.querySelector(".hero");
+hs.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+hs.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>40)hshow((hk+(d<0?1:him.length-1))%him.length)},{passive:true});
+const mb=document.getElementById("mbar");
+if("IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>mb.classList.toggle("off",e.isIntersecting)),{threshold:.04}).observe(document.getElementById("batch"));
 const st=document.querySelector(".steps");
 if("IntersectionObserver" in window){
   st.classList.add("live");
