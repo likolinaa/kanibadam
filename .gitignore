@@ -1,2 +1,8 @@
 .DS_Store
 src/index.before-glass.html
+dist/glass.html
+dist/heroes.html
+dist/img/try/
+dist/heroes2.html
+dist/heroes3.html
+src/index.before-hero3.html

@@ -46,35 +46,33 @@ body.clean .q{display:none}
 .wa{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:11px 18px;border-radius:99px}
 .wa i{width:9px;height:9px;border-radius:50%;background:#2BB741}
 
-/* первый экран */
-.hero{position:relative;min-height:min(100svh,900px);display:flex;flex-direction:column;align-items:stretch;justify-content:center;color:#fff;overflow:hidden;text-align:center;
-  background:radial-gradient(60% 55% at 50% 44%,#6B2E12 0%,#3A1712 38%,#1C0D10 70%,#0F0709 100%)}
-.hero .fw{position:absolute;left:50%;top:45%;width:min(80vh,92vw,780px);transform:translate(-50%,-50%) translate3d(var(--mx,0px),calc(var(--my,0px) + var(--sy,0px)),0) scale(var(--sc,1));transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.hero .fruit{width:100%;height:auto;object-fit:contain;filter:saturate(1.08) drop-shadow(0 40px 60px rgba(0,0,0,.55));animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(5%) scale(.94)}to{opacity:1;transform:none}}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,7,9,.55) 0%,rgba(15,7,9,0) 22%,rgba(15,7,9,.12) 46%,rgba(15,7,9,.5) 72%,rgba(15,7,9,.9) 100%);pointer-events:none}
-.hero .in{position:relative;z-index:2;width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:120px var(--pad) 48px}
-.hero h1{font-family:var(--cond);font-size:clamp(24px,7.5vw,122px);font-weight:800;letter-spacing:-.03em;line-height:.92;text-transform:uppercase;text-shadow:0 4px 44px rgba(0,0,0,.6);animation:up 1.1s .25s cubic-bezier(.2,.7,.2,1) both}
+/* первый экран: один крупный плод за заголовком, плоды сменяются */
+.hero{position:relative;height:min(100svh,880px);min-height:640px;overflow:hidden;background:#060505;color:#fff;text-align:center}
+.hero{--fh:min(400px,50vw,44vh)}
+.hero .fw{position:absolute;left:50%;top:44%;width:calc(var(--fh)*1.25);height:var(--fh);z-index:2;transform:translate(-50%,-50%) translate3d(var(--mx,0px),calc(var(--my,0px) + var(--sy,0px)),0) scale(var(--sc,1));transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.hero .fw img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;opacity:0;transform:scale(.9) rotate(-6deg);transition:opacity .8s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 30px 34px rgba(0,0,0,.65))}
+.hero .fw img.on{opacity:1;transform:none}
+.hero h1{position:absolute;left:0;right:0;top:calc(44% - var(--fh)/2 - .2em);z-index:3;font-family:var(--cond);font-size:clamp(28px,8.6vw,138px);font-weight:800;letter-spacing:-.03em;line-height:.92;text-transform:uppercase;text-shadow:0 4px 40px rgba(0,0,0,.55);animation:up 1.1s .15s cubic-bezier(.2,.7,.2,1) both}
 .hero h1 span{display:block;white-space:nowrap}
-.hero .plate{margin-top:26px;padding:18px 28px 20px;border-radius:22px;max-width:min(640px,100%);background:rgba(20,10,13,.46);-webkit-backdrop-filter:blur(30px) saturate(1.1);backdrop-filter:blur(30px) saturate(1.1);border:1px solid rgba(255,255,255,.1);animation:up 1.1s .45s cubic-bezier(.2,.7,.2,1) both}
-.hero .sub{font:600 clamp(15px,1.5vw,21px)/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#FFC078}
-.hero .lead{font-size:17px;line-height:1.5;margin-top:8px;color:#fff}
+.hero .name{position:absolute;z-index:4;left:0;right:0;top:calc(44% + var(--fh)/2 + 20px);font:500 15px/1 var(--body);letter-spacing:.3em;text-transform:uppercase;color:#FFC078}
+.hero .dots{position:absolute;z-index:4;left:0;right:0;top:calc(44% + var(--fh)/2 + 50px);display:flex;gap:8px;justify-content:center}
+.hero .dots i{width:26px;height:2px;background:rgba(255,255,255,.25);transition:background .4s}
+.hero .dots i.on{background:var(--apricot)}
+.hero .foot{position:absolute;z-index:4;left:0;right:0;bottom:clamp(22px,4.5vh,48px);padding:0 var(--pad);animation:up 1.1s .45s cubic-bezier(.2,.7,.2,1) both}
+.hero .lead{margin:0 auto 16px;max-width:72ch;color:#D9D2CC;font-size:17px}
 @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;justify-content:center;animation:up 1.1s .65s cubic-bezier(.2,.7,.2,1) both}
-.scroll{position:absolute;z-index:2;bottom:22px;left:0;right:0;font:500 11px var(--body);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .btn{display:inline-block;text-decoration:none;font-weight:600;font-size:16px;padding:15px 24px;border-radius:99px;background:var(--apricot);color:#22130A;border:0;cursor:pointer;font-family:var(--body)}
 .btn:hover{background:#FF9D33}
 .btn.ghost{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
 .btn.ghost:hover{background:rgba(255,255,255,.14)}
 
 /* факты */
-.facts{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);margin:0 var(--pad) 28px;border-radius:22px;text-align:left;color:#fff;background:rgba(255,255,255,.055);-webkit-backdrop-filter:blur(34px) saturate(1.15);backdrop-filter:blur(34px) saturate(1.15);border:1px solid rgba(255,255,255,.11)}
-.facts div{padding:26px clamp(18px,2.2vw,32px) 28px;border-left:1px solid rgba(255,255,255,.1)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.facts div{padding:30px var(--pad) 34px;border-left:1px solid var(--line)}
 .facts div:first-child{border-left:0}
 .facts strong{display:block;font:400 clamp(24px,2.4vw,36px)/1.05 var(--disp);letter-spacing:-.02em;margin-bottom:8px}
-.facts span{color:rgba(255,255,255,.7);font-size:15px}
-.facts .q{color:#FFD9AE;border-color:rgba(255,200,140,.55);background:none}
+.facts span{color:var(--ink2);font-size:15px}
 
 section{padding:clamp(64px,9vw,140px) var(--pad)}
 .head{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:40px;align-items:end;margin-bottom:clamp(30px,4vw,56px)}
@@ -199,7 +197,7 @@ footer .big{font:400 26px/1.3 var(--disp);color:#fff}
   .head,.make .grid,.place .grid,.batch .grid,footer .grid{grid-template-columns:1fr;gap:22px}
   .facts{grid-template-columns:1fr 1fr}
   .facts div:nth-child(3){border-left:0}
-  .facts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
+  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
   .good,.good.wide{grid-column:span 6}
   .good.big{grid-column:span 12;grid-row:auto;min-height:440px}
   .make figure,.card{position:static}
@@ -213,8 +211,10 @@ footer .big{font:400 26px/1.3 var(--disp);color:#fff}
   .draft{flex-direction:column;align-items:flex-start;gap:8px;font-size:12px}
   .wa{padding:9px 14px;font-size:14px}
   .facts{grid-template-columns:1fr}
-  .facts div{border-left:0;border-top:1px solid rgba(255,255,255,.1);padding:18px 20px}
-  .hero{min-height:0}
+  .facts div{border-left:0;border-top:1px solid var(--line);padding:20px var(--pad)}
+  .hero{min-height:620px;--fh:min(300px,56vw,34vh)}
+  .hero h1{top:calc(44% - var(--fh)/2 - 1.1em)}
+  .hero .lead{font-size:15px}
   .facts div:first-child{border-top:0}
   .good,.good.wide,.good.big{grid-column:span 12;min-height:300px}
   .rows div{grid-template-columns:1fr;gap:6px}
@@ -224,7 +224,7 @@ footer .big{font:400 26px/1.3 var(--disp);color:#fff}
   .place figure:last-child img{aspect-ratio:4/3}
 }
 @media (prefers-reduced-motion:reduce){
-  .hero .fruit,.hero h1,.hero .plate,.cta,.tick div{animation:none}.hero .fw{transition:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}
+  .hero h1,.hero .foot,.tick div{animation:none}.hero .fw,.hero .fw img{transition:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}
 }
 </style>
 </head>
@@ -243,26 +243,31 @@ footer .big{font:400 26px/1.3 var(--disp);color:#fff}
 
 <main>
 <div class="hero">
-  <div class="fw"><img class="fruit" src="img/apricot.webp" alt="Абрикосы, целые и разломленные"></div>
-  <div class="in">
-    <h1><span>Сухофрукты</span><span>из Таджикистана</span></h1>
-    <div class="plate matte">
-      <p class="sub">Ищем дистрибьюторов</p>
-      <p class="lead">Курага, изюм, чернослив, компотные смеси и орехи из Канибадама. Сушим, обрабатываем и отгружаем оптом 20 лет.</p>
-    </div>
+  <div class="fw" id="stage">
+    <img class="on" src="img/items/kuraga.webp" alt="Курага" data-n="Курага">
+    <img src="img/items/prune.webp" alt="Чернослив" data-n="Чернослив">
+    <img src="img/items/izum.webp" alt="Изюм" data-n="Изюм">
+    <img src="img/items/walnut.webp" alt="Грецкий орех" data-n="Грецкий орех">
+    <img src="img/items/almond.webp" alt="Миндаль" data-n="Миндаль">
+  </div>
+  <h1><span>Сухофрукты</span><span>из Таджикистана</span></h1>
+  <div class="name" id="hname">Курага</div>
+  <div class="dots" id="hdots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="foot">
+    <p class="lead">Ищем дистрибьюторов в Казахстане. Работаем 20 лет, свои сады и производство в Канибадаме.</p>
     <div class="cta">
       <a class="btn" href="#batch">Собрать партию и запросить цены</a>
       <a class="btn ghost" href="https://wa.me/77070395167">Написать в WhatsApp</a>
     </div>
   </div>
-  <div class="facts matte">
-    <div><strong>20 лет</strong><span>на рынке сухофруктов</span></div>
-    <div><strong>5 стран</strong><span>Таджикистан, Россия, Узбекистан, Беларусь, Турция</span></div>
-    <div><strong>Свои сады и производство</strong><span>сушка, фумигация, мойка и упаковка</span></div>
-    <div><strong>HACCP, ISO 22000</strong><span>система безопасности пищевой продукции <span class="q">копии сертификатов</span></span></div>
-  </div>
 </div>
 
+<div class="facts">
+  <div><strong>20 лет</strong><span>на рынке сухофруктов</span></div>
+  <div><strong>5 стран</strong><span>Таджикистан, Россия, Узбекистан, Беларусь, Турция</span></div>
+  <div><strong>Свои сады и производство</strong><span>сушка, фумигация, мойка и упаковка</span></div>
+  <div><strong>HACCP, ISO 22000</strong><span>система безопасности пищевой продукции <span class="q">копии сертификатов</span></span></div>
+</div>
 
 <section class="why" id="why">
   <div class="head rv">
@@ -396,7 +401,7 @@ footer .big{font:400 26px/1.3 var(--disp);color:#fff}
       <p style="margin-top:10px">Artifact Agency, Алматы</p>
     </div>
   </div>
-  <details class="credits"><summary>Источники фотографий</summary><p>Набросок сайта, подготовило Artifact Agency. Wikimedia Commons: MatthiasKabel, CC BY-SA 3.0; Zeynel Cebeci, CC BY-SA 4.0; Jacek Halicki, CC BY-SA 4.0; Emőke Dénes, CC BY-SA 4.0; Ivar Leidus, CC BY-SA 4.0; Prof. Mortel, CC BY 2.0; Chris Light, CC BY-SA 4.0; Andrey Butko, CC BY-SA 3.0. Unsplash: снимок для «Компотных смесей». Снимки стоят на время наброска.</p></details>
+  <details class="credits"><summary>Источники фотографий</summary><p>Набросок сайта, подготовило Artifact Agency. Wikimedia Commons: MatthiasKabel, CC BY-SA 3.0; Zeynel Cebeci, CC BY-SA 4.0; Jacek Halicki, CC BY-SA 4.0; Emőke Dénes, CC BY-SA 4.0; Ivar Leidus, CC BY-SA 4.0; Prof. Mortel, CC BY 2.0; Chris Light, CC BY-SA 4.0; Andrey Butko, CC BY-SA 3.0. Unsplash: снимок для «Компотных смесей». Vecteezy: курага, изюм и чернослив на главной. Снимки стоят на время наброска.</p></details>
 </footer>
 
 <script>
@@ -441,6 +446,9 @@ if(!calm&&matchMedia("(hover:hover)").matches)hero.addEventListener("pointermove
   fw.style.setProperty("--mx",((e.clientX-r.left)/r.width-.5)*-26+"px");
   fw.style.setProperty("--my",((e.clientY-r.top)/r.height-.5)*-18+"px");
 });
+const him=[...document.querySelectorAll("#stage img")],hd=[...document.querySelectorAll("#hdots i")],hn=document.getElementById("hname");let hk=0;
+function hshow(n){him[hk].classList.remove("on");hd[hk].classList.remove("on");hk=n;him[hk].classList.add("on");hd[hk].classList.add("on");hn.textContent=him[hk].dataset.n;}
+if(!calm)setInterval(()=>hshow((hk+1)%him.length),2600);
 const st=document.querySelector(".steps");
 if("IntersectionObserver" in window){
   st.classList.add("live");
