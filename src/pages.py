@@ -164,6 +164,7 @@ def head(lang, title, desc, url, alts=None, extra=''):
 
 def topbar_ru(active=None):
     nav = ''.join(f'<a href="/{p["slug"]}/"{" aria-current=page" if p["slug"]==active else ""}>{p["menu"]}</a>' for p in PRODUCTS[:5])
+    nav += f'<a class="jn" href="/stati/"{" aria-current=page" if active=="stati" else ""}>Журнал</a>'
     return f'''<header class="top">
   <a class="mark" href="/">Канибадам<small>сухофрукты оптом</small></a>
   <nav>{nav}</nav>
@@ -177,7 +178,7 @@ def footer_ru():
   <div class="grid">
     <h2>Канибадам</h2>
     <div><h3>Товары</h3><ul>{links}</ul></div>
-    <div><h3>Производство</h3><p>ООО «Канибадам»<br>Таджикистан, Согдийская область, г. Канибадам, ул. Маданият, 15</p><p><a href="/stati/">Статьи для оптовиков</a></p><p><a href="/kk/">Қазақша</a> · <a href="/en/">English</a> · <a href="/zh/">中文</a></p></div>
+    <div><h3>Производство</h3><p>ООО «Канибадам»<br>Таджикистан, Согдийская область, г. Канибадам, ул. Маданият, 15</p><p><a href="/stati/">Журнал о сухофруктах</a></p><p><a href="/kk/">Қазақша</a> · <a href="/en/">English</a> · <a href="/zh/">中文</a></p></div>
     <div><h3>Представитель в Казахстане</h3><p class="big"><a href="https://wa.me/{WA}">+7 707 039 5167</a><br><a href="mailto:info@artifact-cis.com">info@artifact-cis.com</a></p><p>Artifact Agency, Алматы</p></div>
   </div>
   <p class="fine">Консервный завод в Канибадаме работает с 25 августа 1929 года. Сертификаты HACCP и ISO 22000.</p>
