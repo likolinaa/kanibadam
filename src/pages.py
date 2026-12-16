@@ -1,0 +1,372 @@
+# Собирает страницы товаров и языковые версии в dist/.
+# Запуск: python3 src/pages.py  (из корня kanibadam-site)
+import json, os, html
+from urllib.parse import quote
+
+ROOT = os.path.join(os.path.dirname(__file__), '..', 'dist')
+SITE = 'https://tajikfruit.com'
+WA = '77070395167'
+FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600&family=Wix+Madefor+Text:wght@400;500;600&display=swap">'
+
+def wa(text):
+    return f'https://wa.me/{WA}?text={quote(text)}'
+
+# ---------- общие блоки (RU) ----------
+PROCESS = [
+    ('kat-sort.jpg', 'Сортировка', 'Вручную на конвейерной линии'),
+    ('kat-wash.jpg', 'Обработка и мойка', 'На технологическом оборудовании'),
+    ('kat-dry.jpg', 'Сушка', 'В сушильном комплексе завода'),
+    ('kat-pack.jpg', 'Фасовка', 'Автоматическая линия с весовым дозатором'),
+]
+TERMS = [
+    ('Фасовка сухофруктов', '200 г, 500 г, 1 кг и 5 кг. На каждой упаковке штрихкод.'),
+    ('Под вашей маркой', 'Крупным дистрибьюторам упаковываем товар под их торговой маркой.'),
+    ('Документы', 'HACCP, ISO 22000, спецификации на товар.'),
+    ('Оплата', 'Аккредитив, банковская гарантия или документарное инкассо. Способ оплаты и банки согласуем в контракте.'),
+    ('Образцы', 'Даём на оценку.'),
+    ('Минимальная партия и доставка', 'Сообщаем вместе с прайсом.'),
+]
+COMMON_FAQ = [
+    ('Можно получить образцы?', 'Да. Даём образцы на оценку до контракта.'),
+    ('Какие документы идут с партией?', 'Сертификаты HACCP и ISO 22000, спецификации на товар. На каждой упаковке штрихкод, поэтому товар можно ставить в торговые сети.'),
+    ('Как оплатить поставку?', 'Работаем через банк: документарный аккредитив, банковская гарантия или документарное инкассо. Отсрочку платежа за счёт банковского финансирования обсуждаем с банками сторон.'),
+    ('Куда вы уже отгружаете?', 'В Россию и Беларусь. Сейчас ищем дистрибьюторов в Казахстане и других странах Центральной Азии.'),
+]
+
+PRODUCTS = [
+  dict(slug='kuraga', acc='курагу', menu='Курага', img='items/kuraga.webp', fig='cut',
+    title='Курага оптом из Таджикистана от производителя',
+    desc='Курага оптом с завода в Канибадаме: «Лимонка», «Хурмои», «Абрикос», сахарный сорт, PARVIZ в коробке. Фасовка от 200 г до 5 кг, HACCP и ISO 22000.',
+    h1='Курага оптом из&nbsp;Таджикистана',
+    lead='Курагу делаем из отборных абрикосов Согдийской области. Завод в Канибадаме работает с 1929 года.',
+    sorts_h='Сорта кураги', sorts=['«Лимонка»','«Хурмои»','«Абрикос»','Сахарный сорт','PARVIZ в коробке'],
+    rows=[('Калибр','Несколько калибров. Какой именно и по какой цене, указываем в прайсе.'),
+          ('Сушка','Сушим так, чтобы сохранить вкус, цвет и аромат абрикоса.'),
+          ('Кому подходит','Торговым сетям, оптовым покупателям, HoReCa.')],
+    aside='Курага — это абрикос без косточки. Абрикос, высушенный целиком с косточкой, называется урюком. <a href="/uryuk/">Подробнее об урюке</a>.',
+    faq=[('Какие сорта кураги вы поставляете?','«Лимонка», «Хурмои», «Абрикос», сахарный сорт и курагу PARVIZ в коробке.'),
+         ('Сколько стоит курага оптом?','Цена зависит от сорта, калибра, фасовки и объёма, поэтому присылаем прайс под ваш запрос. Напишите в WhatsApp, какие сорта нужны и сколько тонн.'),
+         ('Чем курага отличается от урюка?','Курагу делают из абрикосов без косточки. Урюк сушат целиком, с косточкой.')],
+    photo=('kat-uryuk-kuraga.jpg','Урюк и курага в фасовке Канибадама')),
+  dict(slug='uryuk', acc='урюк', menu='Урюк', img='items/uryuk.webp', fig='cut',
+    title='Урюк оптом из Таджикистана от производителя',
+    desc='Урюк оптом с завода в Канибадаме: «Мирсанджали» с косточкой, «Бобои», «Мачалка». Фасовка от 200 г до 5 кг, штрихкод, HACCP и ISO 22000.',
+    h1='Урюк оптом из&nbsp;Таджикистана',
+    lead='Урюк — традиционный таджикский сухофрукт: абрикосы, высушенные с косточкой. У него насыщенный вкус и натуральная сладость. Сортируем и фасуем его на заводе в Канибадаме.',
+    sorts_h='Сорта урюка', sorts=['«Мирсанджали» с косточкой','«Бобои»','«Мачалка»'],
+    rows=[('Кому подходит','Торговым сетям, оптовым покупателям, HoReCa.'),
+          ('Цена','Указываем в прайсе по сортам и фасовке.')],
+    aside='Нужен абрикос без косточки? <a href="/kuraga/">Подробнее о кураге</a>.',
+    faq=[('Какие сорта урюка вы поставляете?','«Мирсанджали» с косточкой, «Бобои» и «Мачалка».'),
+         ('Чем урюк отличается от кураги?','Урюк — абрикос, высушенный с косточкой. Курагу делают из абрикосов без косточки.'),
+         ('Сколько стоит урюк оптом?','Присылаем прайс под ваш запрос: цена зависит от сорта, фасовки и объёма.')],
+    photo=('kat-uryuk-kuraga.jpg','Урюк и курага в фасовке Канибадама')),
+  dict(slug='chernosliv', acc='чернослив', menu='Чернослив', img='items/prune.webp', fig='cut',
+    title='Чернослив и сушёная слива оптом из Таджикистана',
+    desc='Чернослив и сушёная слива оптом с завода в Канибадаме для розницы, кондитерских и пищевых производств. Фасовка от 200 г до 5 кг, HACCP и ISO 22000.',
+    h1='Чернослив оптом из&nbsp;Таджикистана',
+    lead='Сушёная слива и чернослив с завода в Канибадаме. Для розницы, кондитерских и пищевых производств.',
+    sorts_h='Что поставляем', sorts=['Чернослив','Сушёная слива'],
+    rows=[('Кому подходит','Рознице, кондитерским производствам, пищевой промышленности.'),
+          ('Цена','Указываем в прайсе по позиции, фасовке и объёму.')],
+    aside='В одной поставке с черносливом можно взять <a href="/kuraga/">курагу</a> и <a href="/uryuk/">урюк</a>.',
+    faq=[('Для каких производств подходит чернослив?','Для кондитерских и пищевых производств, а также для розницы: фасуем от 200 г.'),
+         ('Сколько стоит чернослив оптом?','Присылаем прайс под ваш запрос: цена зависит от фасовки и объёма.')],
+    photo=('prune.jpg','Чернослив крупным планом')),
+  dict(slug='shipovnik', acc='шиповник, барбарис и яблоки', menu='Шиповник', img='items/shipovnik.webp', fig='cut',
+    title='Шиповник, чёрный барбарис и сушёные яблоки оптом',
+    desc='Шиповник, чёрный барбарис и сушёные яблоки оптом из Таджикистана для чая, приправ, компотов и смесей. Фасовка от 200 г до 5 кг.',
+    h1='Шиповник, барбарис и сушёные яблоки оптом',
+    lead='Ягоды и яблоки с завода в Канибадаме для чая, приправ, компотов и смесей. Фасовка каждой позиции от 200 г до 5 кг.',
+    items=[('Шиповник','Крупные плоды, выраженный аромат, кисловатый вкус. Для чая, напитков и смесей.'),
+           ('Чёрный барбарис','Кисло-сладкий вкус. Подходит для кулинарии и производства приправ.'),
+           ('Сушёные яблоки','Натуральные ломтики для компотов, десертов и пищевых смесей.')],
+    rows=[('Кому подходит','Торговым сетям, оптовым покупателям, производителям чая, приправ и смесей.')],
+    aside='Из этих позиций собираем и <a href="/kompot/">смеси для компота</a>.',
+    faq=[('Какая фасовка у шиповника, барбариса и яблок?','200 г, 500 г, 1 кг и 5 кг.'),
+         ('Для чего подходит чёрный барбарис?','Для кулинарии и производства приправ: у него кисло-сладкий вкус.')],
+    photo=('kat-shipovnik.jpg','Шиповник и барбарис в фасовке Канибадама')),
+  dict(slug='kompot', acc='компотные смеси', menu='Компотные смеси', img='mix.jpg', fig='photo',
+    title='Смесь для компота оптом из Таджикистана',
+    desc='Смесь сухофруктов для компота оптом: состав и фасовку собираем под сеть или оптового покупателя. 200 г, 500 г, 1 кг, 5 кг.',
+    h1='Смесь сухофруктов для&nbsp;компота оптом',
+    lead='Подбираем сухофрукты и ягоды для компота и собираем смесь под задачу сети или оптового покупателя. Состав и фасовку согласуем с вами.',
+    items=[('200 г','Мини-формат.'),('500 г','Для розницы.'),('1 кг','Семейный формат.'),('5 кг','Для HoReCa и опта.')],
+    rows=[('Состав','Сухофрукты и ягоды. Подбираем под вашу рецептуру или полку.')],
+    aside='Отдельно поставляем <a href="/kuraga/">курагу</a>, <a href="/chernosliv/">чернослив</a> и <a href="/shipovnik/">шиповник, барбарис и яблоки</a>.',
+    faq=[('Можно заказать смесь по своему составу?','Да. Состав и фасовку подбираем под вашу задачу.'),
+         ('Какая фасовка у компотной смеси?','200 г, 500 г, 1 кг и 5 кг.')],
+    photo=None),
+  dict(slug='konservy-chai', acc='консервы, специи и чай', menu='Консервы и чай', img='kat-tea-packs.webp', fig='cut',
+    title='Консервы, специи и чай NISSA TEA оптом',
+    desc='Консервы, молотые специи серии «Эко» и чай NISSA TEA (77 наименований) оптом от консервного завода в Канибадаме, который работает с 1929 года.',
+    h1='Консервы, специи и чай NISSA TEA оптом',
+    lead='Консервный завод в Канибадаме работает с 1929 года. Кроме сухофруктов поставляем консервы, молотые специи серии «Эко» и чай NISSA TEA.',
+    items=[('Консервы','Виноградные листья, абрикосовый сок, томаты, маринованные огурцы, аджика и овощные закуски.'),
+           ('Специи серии «Эко»','Кориандр, чили, паприка, куркума, чёрный перец, зира. Упаковка дой-пак с многоразовой zip-застёжкой. Есть и бобовые: маш.'),
+           ('Чай NISSA TEA','77 наименований: фруктовый, зелёный, улун, травяной. Фруктовый чай по 150 г, травяной — бессмертник 60 г, чабрец 80 г, липа 50 г.')],
+    rows=[('Фасовка и сроки годности','Указаны в спецификации, присылаем по запросу.'),
+          ('Полный список чая','Присылаем с ценами в прайсе.')],
+    aside='Основной товар завода — сухофрукты: <a href="/kuraga/">курага</a>, <a href="/uryuk/">урюк</a>, <a href="/chernosliv/">чернослив</a>.',
+    faq=[('Сколько наименований чая NISSA TEA?','77 наименований: фруктовый, зелёный, улун и травяной чай. Полный список присылаем с прайсом.'),
+         ('Какие специи вы поставляете?','Молотые кориандр, чили, паприку, куркуму, чёрный перец и зиру в дой-паке с zip-застёжкой.')],
+    photo=None),
+]
+
+def esc(s): return html.escape(s, quote=True)
+
+def head(lang, title, desc, url, alts=None, extra=''):
+    alt = ''
+    for l, u in (alts or []):
+        alt += f'<link rel="alternate" hreflang="{l}" href="{u}">\n'
+    og_loc = {'ru':'ru_RU','en':'en_US','zh':'zh_CN'}[lang]
+    return f'''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+{alt}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2A1A20">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{og_loc}">
+<meta property="og:site_name" content="Канибадам · Kanibadam">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{SITE}/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+{FONTS}
+<link rel="stylesheet" href="/css/site.css">
+{extra}</head>
+<body>
+'''
+
+def topbar_ru(active=None):
+    nav = ''.join(f'<a href="/{p["slug"]}/"{" aria-current=page" if p["slug"]==active else ""}>{p["menu"]}</a>' for p in PRODUCTS[:5])
+    return f'''<header class="top">
+  <a class="mark" href="/">Канибадам<small>сухофрукты оптом</small></a>
+  <nav>{nav}</nav>
+  <div class="right"><span class="lang"><a href="/en/" hreflang="en">EN</a><a href="/zh/" hreflang="zh">中文</a></span><a class="wa" href="https://wa.me/{WA}"><i></i>WhatsApp</a></div>
+</header>
+'''
+
+def footer_ru():
+    links = ''.join(f'<li><a href="/{p["slug"]}/">{p["menu"]}</a></li>' for p in PRODUCTS)
+    return f'''<footer>
+  <div class="grid">
+    <h2>Канибадам</h2>
+    <div><h3>Товары</h3><ul>{links}</ul></div>
+    <div><h3>Производство</h3><p>ООО «Канибадам»<br>Таджикистан, Согдийская область, г. Канибадам, ул. Маданият, 15</p><p><a href="/en/">English</a> · <a href="/zh/">中文</a></p></div>
+    <div><h3>Представитель в Казахстане</h3><p class="big"><a href="https://wa.me/{WA}">+7 707 039 5167</a><br><a href="mailto:info@artifact-cis.com">info@artifact-cis.com</a></p><p>Artifact Agency, Алматы</p></div>
+  </div>
+  <p class="fine">Консервный завод в Канибадаме работает с 25 августа 1929 года. Сертификаты HACCP и ISO 22000.</p>
+</footer>
+'''
+
+def faq_html(items):
+    return '<div class="faq">' + ''.join(f'<details><summary>{q}</summary><div class="a">{a}</div></details>' for q, a in items) + '</div>'
+
+def strip_tags(s):
+    import re
+    return re.sub(r'<[^>]+>', '', s).replace('&nbsp;', ' ')
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + '</script>\n'
+
+def product_page(p):
+    url = f'{SITE}/{p["slug"]}/'
+    name_plain = strip_tags(p['h1'])
+    faq = p['faq'] + COMMON_FAQ
+    schema = ld({'@context':'https://schema.org','@graph':[
+        {'@type':'BreadcrumbList','itemListElement':[
+            {'@type':'ListItem','position':1,'name':'Главная','item':SITE+'/'},
+            {'@type':'ListItem','position':2,'name':name_plain,'item':url}]},
+        {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':strip_tags(a)}} for q,a in faq]},
+        {'@type':'WebPage','name':p['title'],'url':url,'inLanguage':'ru','about':name_plain,
+         'publisher':{'@type':'Organization','name':'ООО «Канибадам»','url':SITE+'/'}}]})
+    o = head('ru', p['title'] + ' | Канибадам', p['desc'], url, extra=schema)
+    o += topbar_ru(p['slug'])
+    req = wa(f'Здравствуйте! Хотим купить {p["acc"]} оптом. Пришлите, пожалуйста, прайс.')
+    alt = name_plain
+    o += f'''<main>
+<div class="phero">
+  <div>
+    <div class="crumbs"><a href="/">Главная</a> / {p["menu"]}</div>
+    <h1>{p["h1"]}</h1>
+    <p class="lead">{p["lead"]}</p>
+    <div class="btns"><a class="btn" href="{req}" target="_blank" rel="noopener">Запросить прайс в WhatsApp</a><a class="btn ghost" href="/#batch">Собрать пробную партию</a></div>
+  </div>
+  <figure class="{p["fig"]}"><img src="/img/{p["img"]}" alt="{esc(alt)}" width="600" height="480"></figure>
+</div>
+'''
+    # ассортимент
+    o += '<section class="paper">\n'
+    if p.get('sorts'):
+        o += f'<div class="head"><h2>{p["sorts_h"]}</h2><p>Фасовка 200 г, 500 г, 1 кг и 5 кг.</p></div>\n'
+        o += '<ul class="chips">' + ''.join(f'<li>{s}</li>' for s in p['sorts']) + '</ul>\n'
+        o += '<dl class="rows" style="margin-top:36px">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in p['rows']) + '</dl>\n'
+    else:
+        o += f'<div class="head"><h2>Что поставляем</h2><p>Цены и условия присылаем в прайсе к каждой партии.</p></div>\n'
+        o += '<div class="items">' + ''.join(f'<article><h3>{a}</h3><p>{b}</p></article>' for a, b in p['items']) + '</div>\n'
+        o += '<dl class="rows" style="margin-top:36px">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in p['rows']) + '</dl>\n'
+    o += f'<p class="note">{p["aside"]}</p>\n</section>\n'
+    # производство
+    o += '<section>\n<div class="head"><h2>Как готовим</h2><p>Все этапы проходят на заводе в Канибадаме. Сырьё берём у проверенных фермеров Согдийской области.</p></div>\n<div class="trio">'
+    o += ''.join(f'<figure><img src="/img/{f}" alt="{t}, завод в Канибадаме" loading="lazy" width="610" height="458"><figcaption><b>{t}</b>{c}</figcaption></figure>' for f, t, c in PROCESS)
+    o += '</div>\n</section>\n'
+    # условия
+    o += '<section class="paper">\n<div class="head"><h2>Условия для оптовых покупателей</h2><p>Прайс, спецификации и условия доставки присылаем под ваш запрос.</p></div>\n'
+    o += '<dl class="rows">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in TERMS) + '</dl>\n</section>\n'
+    # вопросы
+    o += f'<section>\n<div class="head"><h2>Вопросы покупателей</h2><p>Не нашли ответа? Напишите в WhatsApp: ответит представитель в Казахстане.</p></div>\n{faq_html(faq)}\n</section>\n'
+    # другие товары
+    others = [q for q in PRODUCTS if q['slug'] != p['slug']]
+    o += '<section class="paper">\n<div class="head"><h2>Другие товары</h2><p>Несколько категорий в одной поставке.</p></div>\n<div class="more">'
+    o += ''.join(f'<a href="/{q["slug"]}/"><img src="/img/{q["img"]}" alt="" loading="lazy"><span>{q["menu"]}<small>оптом из Таджикистана</small></span></a>' for q in others)
+    o += '</div>\n</section>\n'
+    o += f'''<section class="ask">
+<div class="head"><h2>Пришлём прайс на&nbsp;{p["acc"]}</h2><p>Напишите, какие позиции, фасовку и объём рассматриваете, и в какую страну нужна поставка.</p></div>
+<div class="btns"><a class="btn" href="{req}" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="btn ghost" href="mailto:info@artifact-cis.com?subject={quote(p["menu"]+" оптом")}">info@artifact-cis.com</a></div>
+</section>
+</main>
+<div class="mbar"><a class="btn" href="{req}">Запросить прайс</a></div>
+'''
+    o += footer_ru() + '</body>\n</html>\n'
+    d = os.path.join(ROOT, p['slug']); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf8').write(o)
+    return url
+
+if __name__ == '__main__':
+    for p in PRODUCTS:
+        print(product_page(p))
+
+# ---------- языковые версии ----------
+L = {
+ 'en': dict(
+  title='Wholesale Dried Apricots and Dried Fruit from Tajikistan | Kanibadam',
+  desc='Wholesale dried apricots, uryuk, prunes, rose hips, barberry and compote mixes from a factory in Kanibadam, Tajikistan, est. 1929. HACCP, ISO 22000.',
+  mark='Kanibadam', marksub='dried fruit wholesale', crumbs='Kanibadam, Tajikistan',
+  h1='Wholesale dried fruit from&nbsp;Tajikistan',
+  lead='Kanibadam is a canning factory in the Sughd region of Tajikistan, in operation since 25 August 1929. We sort, process, dry and pack dried fruit at our own plant and buy fruit from vetted farmers in Sughd. We are looking for distributors and wholesale buyers.',
+  cta='Request a price list on WhatsApp', cta2='Email us', watext='Hello! We are interested in buying dried fruit wholesale. Please send your price list.',
+  facts=[('Since 1929','canning factory in Kanibadam'),('Russia, Belarus','current export markets'),('HACCP, ISO 22000','food safety certificates'),('200 g to 5 kg','pack sizes, barcode on every pack')],
+  prod_h='What we ship', prod_p='Prices and calibres are quoted per lot in the price list.',
+  prods=[('Dried apricots (kuraga, pitted)','Varieties: Limonka, Khurmoi, Abrikos, a sugar-type variety, and PARVIZ in boxed packs. Several calibres available.'),
+         ('Uryuk','Whole apricots dried with the pit: Mirsanjali, Boboi, Machalka. A traditional dried fruit of Tajikistan.'),
+         ('Prunes and dried plums','For retail, confectionery and the food industry.'),
+         ('Rose hips, black barberry, dried apples','For teas, drinks, seasonings, compotes and mixes.'),
+         ('Compote mixes','Dried fruit and berries for compote. The mix is agreed with the buyer. Pack sizes: 200 g, 500 g, 1 kg, 5 kg.'),
+         ('Canned goods, spices, tea','Vine leaves, apricot juice, tomatoes, pickled cucumbers, adjika. Eco-line ground spices. NISSA TEA, 77 varieties.')],
+  proc_h='How we make it', proc_p='Every step happens at the factory in Kanibadam.',
+  proc=['Sorting','Hand sorting on a conveyor line','Processing and washing','On processing lines','Drying','In the factory\'s drying facility','Packing','Automatic packing line with a weigh filler'],
+  terms_h='Terms for wholesale buyers', terms_p='Price list, specifications and delivery terms are sent on request.',
+  terms=[('Packs','200 g, 500 g, 1 kg and 5 kg. A barcode on every pack.'),('Private label','We pack under the brand of large distributors.'),('Documents','HACCP, ISO 22000, product specifications.'),('Payment','Documentary letter of credit (L/C), bank guarantee or documentary collection. The instrument and banks are agreed in the contract.'),('Samples','Available for evaluation.'),('MOQ and delivery terms','Quoted together with the price list.')],
+  faq_h='Buyer questions', faq_p='Short answers about the factory, products and terms.',
+  faq=[('Who are you?','Kanibadam LLC is a canning factory in Kanibadam, Sughd region, Tajikistan, in operation since 25 August 1929. Sorting, processing, drying and packing are done at our own plant.'),
+       ('What is the difference between kuraga (dried apricots) and uryuk?','Kuraga is made from pitted apricots. Uryuk is the whole apricot dried with the pit.'),
+       ('Which certificates do you have?','HACCP and ISO 22000. Product specifications come with each lot.'),
+       ('Can you pack under our brand?','Yes, for large distributors we pack under their trademark.'),
+       ('How can we pay?','Through banks: documentary letter of credit (L/C), bank guarantee or documentary collection.'),
+       ('Where do you ship now?','To Russia and Belarus. We are looking for distributors in Kazakhstan, Central Asia and other markets.'),
+       ('How can we get a price list?','Message our representative in Kazakhstan on WhatsApp +7 707 039 5167 or email info@artifact-cis.com. Tell us the products, pack size, volume and destination country.')],
+  ask_h='Get the price list', ask_p='Tell us the products, pack size, volume and destination country. Our representative in Kazakhstan (Artifact Agency, Almaty) replies in English and Russian.',
+  f_prod='Factory', f_addr='Kanibadam LLC<br>15 Madaniyat St, Kanibadam, Sughd region, Tajikistan', f_rep='Representative in Kazakhstan', f_ru='Русская версия', f_ag='Artifact Agency, Almaty',
+  fine='Canning factory in Kanibadam since 25 August 1929. HACCP and ISO 22000 certified.'),
+ 'zh': dict(
+  title='塔吉克斯坦杏干、干果批发 | Kanibadam 卡尼巴达姆工厂',
+  desc='塔吉克斯坦卡尼巴达姆罐头厂，1929年投产，批发杏干、带核杏干（Uryuk）、西梅干、玫瑰果、黑伏牛花、苹果干和混合干果，通过HACCP、ISO 22000认证。',
+  mark='Kanibadam', marksub='塔吉克斯坦干果批发', crumbs='塔吉克斯坦 · 卡尼巴达姆',
+  h1='塔吉克斯坦干果批发',
+  lead='Kanibadam（卡尼巴达姆）罐头厂位于塔吉克斯坦索格德州，1929年8月25日投产。分拣、加工、烘干和包装都在自有工厂完成，原料向索格德州经过筛选的农户采购。我们正在寻找经销商和批发采购商。',
+  cta='通过 WhatsApp 索取报价', cta2='发送邮件', watext='您好！我们想批发采购干果，请发送报价单。',
+  facts=[('始于1929年','卡尼巴达姆罐头厂'),('俄罗斯、白俄罗斯','目前出口市场'),('HACCP、ISO 22000','食品安全认证'),('200克至5公斤','包装规格，每包有条形码')],
+  prod_h='产品', prod_p='价格和规格以每批货物的报价单为准。',
+  prods=[('杏干（去核）','品种：Limonka、Khurmoi、Abrikos、糖型品种，以及盒装PARVIZ。多种果径等级。'),
+         ('带核杏干（Uryuk）','整颗带核干制的杏：Mirsanjali、Boboi、Machalka。塔吉克斯坦传统干果。'),
+         ('西梅干和李子干','适用于零售、糕点生产和食品工业。'),
+         ('玫瑰果、黑伏牛花（黑小檗）、苹果干','用于花果茶、饮品、调味料、煮水干果和混合干果。'),
+         ('煮水干果混合装','煮水饮用的干果和浆果混合包。混合配比与客户商定，包装规格：200克、500克、1公斤、5公斤。'),
+         ('罐头、香料、茶','葡萄叶、杏汁、番茄、腌黄瓜、阿吉卡辣酱。Eco系列香料粉。NISSA茶，共77个品种。')],
+  proc_h='生产流程', proc_p='所有环节都在卡尼巴达姆工厂完成。',
+  proc=['分拣','在输送线上人工分拣','加工和清洗','在加工设备上完成','烘干','在工厂自有烘干车间','包装','配称重灌装机的自动包装线'],
+  terms_h='批发合作条件', terms_p='报价单、产品规格书和交货条件按需提供。',
+  terms=[('包装','200克、500克、1公斤、5公斤，每包都有条形码。'),('贴牌','可为大型经销商以其自有品牌包装。'),('文件','HACCP、ISO 22000证书，产品规格书。'),('付款方式','跟单信用证、银行保函或跟单托收。具体方式和银行在合同中约定。'),('样品','可提供样品供评估。'),('起订量和交货条件','随报价单一并告知。')],
+  faq_h='常见问题', faq_p='关于工厂、产品和合作条件的简要回答。',
+  faq=[('公司简介','Kanibadam有限责任公司（ООО «Канибадам»）是塔吉克斯坦索格德州卡尼巴达姆市的罐头厂，1929年8月25日投产。分拣、加工、烘干和包装都在自有工厂完成。'),
+       ('杏干和带核杏干（Uryuk）有什么区别？','杏干（Kuraga）由去核的杏制成。Uryuk则是整颗带核干制的杏。'),
+       ('工厂有哪些认证？','HACCP和ISO 22000。每批货物附产品规格书。'),
+       ('可以贴牌吗？','可以，我们可为大型经销商以其自有商标进行包装（贴牌）。'),
+       ('如何付款？','通过银行结算：跟单信用证、银行保函或跟单托收。'),
+       ('目前出口到哪些国家？','俄罗斯和白俄罗斯。我们正在寻找哈萨克斯坦、中亚及其他市场的经销商。'),
+       ('如何获取报价？','请通过WhatsApp +7 707 039 5167 或邮箱 info@artifact-cis.com 联系我们在哈萨克斯坦的代表，并说明产品、包装、数量和目的国。')],
+  ask_h='索取报价单', ask_p='请告诉我们产品、包装规格、数量和目的国。我们在哈萨克斯坦的代表（Artifact Agency，阿拉木图）用英文和俄文回复。',
+  f_prod='工厂', f_addr='Kanibadam有限责任公司<br>塔吉克斯坦 索格德州 卡尼巴达姆市 Madaniyat街15号', f_rep='哈萨克斯坦代表', f_ru='Русская версия', f_ag='Artifact Agency（阿拉木图）',
+  fine='卡尼巴达姆罐头厂，1929年8月25日投产。HACCP、ISO 22000认证。'),
+}
+PROD_IMG = ['items/kuraga.webp','items/uryuk.webp','items/prune.webp','items/shipovnik.webp','mix.jpg','kat-tea-packs.webp']
+ALTS = [('ru', SITE+'/'), ('en', SITE+'/en/'), ('zh', SITE+'/zh/'), ('x-default', SITE+'/')]
+
+def lang_page(lang):
+    t = L[lang]; url = f'{SITE}/{lang}/'
+    schema = ld({'@context':'https://schema.org','@graph':[
+        {'@type':'Organization','name':'Kanibadam LLC (ООО «Канибадам»)','url':SITE+'/','foundingDate':'1929',
+         'address':{'@type':'PostalAddress','streetAddress':'15 Madaniyat St','addressLocality':'Kanibadam','addressRegion':'Sughd','addressCountry':'TJ'},
+         'contactPoint':{'@type':'ContactPoint','telephone':'+77070395167','email':'info@artifact-cis.com','contactType':'sales','availableLanguage':['en','ru']}},
+        {'@type':'FAQPage','inLanguage':lang,'mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in t['faq']]}]})
+    o = head(lang, t['title'], t['desc'], url, ALTS, extra=schema)
+    cur = lambda l: ' aria-current="page"' if l == lang else ''
+    o += f'''<header class="top">
+  <a class="mark" href="/{lang}/">{t["mark"]}<small>{t["marksub"]}</small></a>
+  <div class="right"><span class="lang"><a href="/" hreflang="ru">RU</a><a href="/en/" hreflang="en"{cur("en")}>EN</a><a href="/zh/" hreflang="zh"{cur("zh")}>中文</a></span><a class="wa" href="https://wa.me/{WA}"><i></i>WhatsApp</a></div>
+</header>
+<main>
+<div class="phero">
+  <div>
+    <div class="crumbs">{t["crumbs"]}</div>
+    <h1>{t["h1"]}</h1>
+    <p class="lead">{t["lead"]}</p>
+    <div class="btns"><a class="btn" href="{wa(t["watext"])}" target="_blank" rel="noopener">{t["cta"]}</a><a class="btn ghost" href="mailto:info@artifact-cis.com">{t["cta2"]}</a></div>
+  </div>
+  <figure class="cut"><img src="/img/items/kuraga.webp" alt="{esc(t["prods"][0][0])}" width="600" height="480"></figure>
+</div>
+<section class="paper">
+<dl class="rows">''' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in t['facts']) + '''</dl>
+</section>
+<section>
+'''
+    o += f'<div class="head"><h2>{t["prod_h"]}</h2><p>{t["prod_p"]}</p></div>\n<div class="items">'
+    o += ''.join(f'<article><img src="/img/{im}" alt="" loading="lazy" style="height:110px;width:100%;object-fit:contain;margin-bottom:14px"><h3>{a}</h3><p>{b}</p></article>' for (a, b), im in zip(t['prods'], PROD_IMG))
+    o += '</div>\n</section>\n<section class="paper">\n'
+    o += f'<div class="head"><h2>{t["proc_h"]}</h2><p>{t["proc_p"]}</p></div>\n<div class="trio">'
+    pr = t['proc']
+    o += ''.join(f'<figure><img src="/img/{f}" alt="{pr[i*2]}" loading="lazy" width="610" height="458"><figcaption><b>{pr[i*2]}</b>{pr[i*2+1]}</figcaption></figure>' for i, (f, _, _) in enumerate(PROCESS))
+    o += f'</div>\n</section>\n<section>\n<div class="head"><h2>{t["terms_h"]}</h2><p>{t["terms_p"]}</p></div>\n<dl class="rows">'
+    o += ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in t['terms'])
+    o += f'</dl>\n</section>\n<section class="paper">\n<div class="head"><h2>{t["faq_h"]}</h2><p>{t["faq_p"]}</p></div>\n{faq_html(t["faq"])}\n</section>\n'
+    o += f'''<section class="ask">
+<div class="head"><h2>{t["ask_h"]}</h2><p>{t["ask_p"]}</p></div>
+<div class="btns"><a class="btn" href="{wa(t["watext"])}" target="_blank" rel="noopener">WhatsApp +7 707 039 5167</a><a class="btn ghost" href="mailto:info@artifact-cis.com">info@artifact-cis.com</a></div>
+</section>
+</main>
+<div class="mbar"><a class="btn" href="{wa(t["watext"])}">{t["cta"]}</a></div>
+<footer>
+  <div class="grid">
+    <h2>{t["mark"]}</h2>
+    <div><h3>{t["f_prod"]}</h3><p>{t["f_addr"]}</p></div>
+    <div><h3>{t["f_rep"]}</h3><p class="big"><a href="https://wa.me/{WA}">+7 707 039 5167</a><br><a href="mailto:info@artifact-cis.com">info@artifact-cis.com</a></p><p>{t["f_ag"]}</p></div>
+    <div><h3>RU · EN · 中文</h3><p><a href="/">{t["f_ru"]}</a><br><a href="/en/">English</a><br><a href="/zh/">中文</a></p></div>
+  </div>
+  <p class="fine">{t["fine"]}</p>
+</footer>
+</body>
+</html>
+'''
+    d = os.path.join(ROOT, lang); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf8').write(o)
+    return url
+
+if __name__ == '__main__':
+    for lg in L: print(lang_page(lg))
