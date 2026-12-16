@@ -96,6 +96,8 @@ section{padding:clamp(64px,9vw,140px) var(--pad)}
 .good:hover img{transform:scale(1.045)}
 .good::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,12,16,0) 22%,rgba(24,12,16,.55) 48%,rgba(24,12,16,.9) 72%,rgba(24,12,16,.96) 100%)}
 .good .t{text-shadow:0 1px 2px rgba(0,0,0,.55),0 2px 14px rgba(0,0,0,.45)}
+.good .t::before{content:"";position:absolute;z-index:-1;inset:-56px 0 0;background:rgba(24,12,16,.38);-webkit-backdrop-filter:blur(18px) saturate(.8);backdrop-filter:blur(18px) saturate(.8);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 56px);mask-image:linear-gradient(180deg,transparent 0,#000 56px)}
+.good.tea .t::before{display:none}
 .good.tea{background:radial-gradient(120% 90% at 50% 15%,#55353b 0%,#2c1b20 72%)}
 .good.tea{flex-direction:column;align-items:stretch;justify-content:flex-end}
 .good.tea img{position:relative;inset:auto;margin:64px auto 0;width:calc(100% - 40px);height:200px;flex:0 0 auto;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
