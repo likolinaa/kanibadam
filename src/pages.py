@@ -86,7 +86,7 @@ PRODUCTS = [
          ('Сколько стоит чернослив оптом?','Присылаем прайс под ваш запрос: цена зависит от фасовки и объёма.')],
     photo=('prune.jpg','Чернослив крупным планом')),
   dict(slug='shipovnik', show=dict(h='Ягоды и яблоки в упаковке завода', p='Шиповник и барбарис фасуем в пакеты с этикеткой и штрихкодом. На фото пакеты по 1 кг.', cards=[('g/shipovnik-packs.jpg','Шиповник','Крупные плоды, пакет 1 кг'),('g/barbaris-packs.jpg','Чёрный барбарис','Сушёный, пакет 1 кг'),(None,'Сушёные яблоки','Натуральные ломтики для компотов, десертов и пищевых смесей. Фасовка от 200 г до 5 кг.')]),
-    acc='шиповник, барбарис и яблоки', menu='Шиповник', img='items/shipovnik.webp', fig='cut',
+    acc='шиповник, барбарис и яблоки', menu='Шиповник', img='g/shipovnik-hero.jpg', fig='photo',
     title='Шиповник, чёрный барбарис и сушёные яблоки оптом',
     desc='Шиповник, чёрный барбарис и сушёные яблоки оптом из Таджикистана для чая, приправ, компотов и смесей. Фасовка от 200 г до 5 кг.',
     h1='Шиповник, барбарис и сушёные яблоки оптом',
@@ -337,7 +337,7 @@ L = {
   f_prod='工厂', f_addr='Kanibadam有限责任公司<br>塔吉克斯坦 索格德州 卡尼巴达姆市 Madaniyat街15号', f_rep='哈萨克斯坦代表', f_ru='Русская версия', f_ag='Artifact Agency（阿拉木图）',
   fine='卡尼巴达姆罐头厂，1929年8月25日投产。HACCP、ISO 22000认证。'),
 }
-PROD_IMG = ['items/kuraga.webp','items/uryuk.webp','items/prune.webp','items/shipovnik.webp','mix.jpg','kat-tea-packs.webp']
+PROD_IMG = ['items/kuraga.webp','items/uryuk.webp','items/prune.webp','g/shipovnik-hero.jpg','mix.jpg','kat-tea-packs.webp']
 ALTS = [('ru', SITE+'/'), ('en', SITE+'/en/'), ('zh', SITE+'/zh/'), ('x-default', SITE+'/')]
 
 def lang_page(lang):
