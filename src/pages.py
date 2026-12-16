@@ -134,7 +134,7 @@ def head(lang, title, desc, url, alts=None, extra=''):
     alt = ''
     for l, u in (alts or []):
         alt += f'<link rel="alternate" hreflang="{l}" href="{u}">\n'
-    og_loc = {'ru':'ru_RU','en':'en_US','zh':'zh_CN'}[lang]
+    og_loc = {'ru':'ru_RU','en':'en_US','zh':'zh_CN','kk':'kk_KZ'}[lang]
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -167,7 +167,7 @@ def topbar_ru(active=None):
     return f'''<header class="top">
   <a class="mark" href="/">Канибадам<small>сухофрукты оптом</small></a>
   <nav>{nav}</nav>
-  <div class="right"><span class="lang"><a href="/en/" hreflang="en">EN</a><a href="/zh/" hreflang="zh">中文</a></span><a class="wa" href="https://wa.me/{WA}"><i></i>WhatsApp</a></div>
+  <div class="right"><span class="lang"><a href="/kk/" hreflang="kk">ҚАЗ</a><a href="/en/" hreflang="en">EN</a><a href="/zh/" hreflang="zh">中文</a></span><a class="wa" href="https://wa.me/{WA}"><i></i>WhatsApp</a></div>
 </header>
 '''
 
@@ -177,7 +177,7 @@ def footer_ru():
   <div class="grid">
     <h2>Канибадам</h2>
     <div><h3>Товары</h3><ul>{links}</ul></div>
-    <div><h3>Производство</h3><p>ООО «Канибадам»<br>Таджикистан, Согдийская область, г. Канибадам, ул. Маданият, 15</p><p><a href="/stati/">Статьи для оптовиков</a></p><p><a href="/en/">English</a> · <a href="/zh/">中文</a></p></div>
+    <div><h3>Производство</h3><p>ООО «Канибадам»<br>Таджикистан, Согдийская область, г. Канибадам, ул. Маданият, 15</p><p><a href="/stati/">Статьи для оптовиков</a></p><p><a href="/kk/">Қазақша</a> · <a href="/en/">English</a> · <a href="/zh/">中文</a></p></div>
     <div><h3>Представитель в Казахстане</h3><p class="big"><a href="https://wa.me/{WA}">+7 707 039 5167</a><br><a href="mailto:info@artifact-cis.com">info@artifact-cis.com</a></p><p>Artifact Agency, Алматы</p></div>
   </div>
   <p class="fine">Консервный завод в Канибадаме работает с 25 августа 1929 года. Сертификаты HACCP и ISO 22000.</p>
@@ -341,7 +341,9 @@ L = {
   fine='卡尼巴达姆罐头厂，1929年8月25日投产。HACCP、ISO 22000认证。'),
 }
 PROD_IMG = ['items/kuraga.webp','items/uryuk.webp','items/prune.webp','g/shipovnik-hero.jpg','mix.jpg','kat-tea-packs.webp']
-ALTS = [('ru', SITE+'/'), ('en', SITE+'/en/'), ('zh', SITE+'/zh/'), ('x-default', SITE+'/')]
+_kk = os.path.join(os.path.dirname(__file__), 'l_kk.json')
+if os.path.exists(_kk): L['kk'] = json.load(open(_kk, encoding='utf8'))
+ALTS = [('ru', SITE+'/'), ('kk', SITE+'/kk/'), ('en', SITE+'/en/'), ('zh', SITE+'/zh/'), ('x-default', SITE+'/')]
 
 def lang_page(lang):
     t = L[lang]; url = f'{SITE}/{lang}/'
@@ -354,7 +356,7 @@ def lang_page(lang):
     cur = lambda l: ' aria-current="page"' if l == lang else ''
     o += f'''<header class="top">
   <a class="mark" href="/{lang}/">{t["mark"]}<small>{t["marksub"]}</small></a>
-  <div class="right"><span class="lang"><a href="/" hreflang="ru">RU</a><a href="/en/" hreflang="en"{cur("en")}>EN</a><a href="/zh/" hreflang="zh"{cur("zh")}>中文</a></span><a class="wa" href="https://wa.me/{WA}"><i></i>WhatsApp</a></div>
+  <div class="right"><span class="lang"><a href="/" hreflang="ru">RU</a><a href="/kk/" hreflang="kk"{cur("kk")}>ҚАЗ</a><a href="/en/" hreflang="en"{cur("en")}>EN</a><a href="/zh/" hreflang="zh"{cur("zh")}>中文</a></span><a class="wa" href="https://wa.me/{WA}"><i></i>WhatsApp</a></div>
 </header>
 <main>
 <div class="phero">
@@ -391,7 +393,7 @@ def lang_page(lang):
     <h2>{t["mark"]}</h2>
     <div><h3>{t["f_prod"]}</h3><p>{t["f_addr"]}</p></div>
     <div><h3>{t["f_rep"]}</h3><p class="big"><a href="https://wa.me/{WA}">+7 707 039 5167</a><br><a href="mailto:info@artifact-cis.com">info@artifact-cis.com</a></p><p>{t["f_ag"]}</p></div>
-    <div><h3>RU · EN · 中文</h3><p><a href="/">{t["f_ru"]}</a><br><a href="/en/">English</a><br><a href="/zh/">中文</a></p></div>
+    <div><h3>RU · ҚАЗ · EN · 中文</h3><p><a href="/">{t["f_ru"]}</a><br><a href="/kk/">Қазақша</a><br><a href="/en/">English</a><br><a href="/zh/">中文</a></p></div>
   </div>
   <p class="fine">{t["fine"]}</p>
 </footer>
