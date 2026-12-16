@@ -162,3 +162,14 @@ footer .fine{margin-top:48px;padding-top:16px;border-top:1px solid rgba(216,204,
 .alist span{display:block;color:var(--ink2);margin-top:6px}
 .alist a:hover b{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:640px){.art .short div{grid-template-columns:1fr;gap:2px}}
+.art figure{margin:32px 0}
+.art figure img{display:block;width:100%;height:auto;border-radius:14px;background:var(--fog)}
+.art figcaption{font-size:13px;line-height:1.45;color:var(--ink2);margin-top:8px}
+.art .ahero{margin-top:30px}
+.art .credits{font-size:13px;color:var(--ink2);margin-top:18px}
+.alist a{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center}
+.alist a:has(img){grid-template-columns:160px minmax(0,1fr)}
+.alist img{width:160px;height:110px;object-fit:cover;border-radius:10px}
+@media (max-width:640px){.alist a:has(img){grid-template-columns:96px minmax(0,1fr)}.alist img{width:96px;height:72px}}
+.art figure.tall{max-width:440px}
+.art blockquote{margin:22px 0;padding:4px 0 4px 22px;border-left:3px solid var(--apricot);font:400 clamp(19px,1.7vw,23px)/1.45 var(--disp)}
