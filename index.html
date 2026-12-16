@@ -98,6 +98,7 @@ section{padding:clamp(64px,9vw,140px) var(--pad)}
 .good .t{text-shadow:0 1px 2px rgba(0,0,0,.55),0 2px 14px rgba(0,0,0,.45)}
 .good .t::before{content:"";position:absolute;z-index:-1;inset:-56px 0 0;background:rgba(24,12,16,.38);-webkit-backdrop-filter:blur(18px) saturate(.8);backdrop-filter:blur(18px) saturate(.8);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 56px);mask-image:linear-gradient(180deg,transparent 0,#000 56px)}
 .good.tea .t::before{display:none}
+@media (max-width:999px){.good.split{flex-direction:column;align-items:stretch;justify-content:flex-start;background:#2c1b20}.good.split img{position:relative;inset:auto;height:auto;aspect-ratio:4/3;flex:0 0 auto;object-fit:cover;object-position:58% 60%}.good.split::after{top:auto;height:0}.good.split .t{margin-top:auto}.good.split .t::before{display:none}}
 .good.tea{background:radial-gradient(120% 90% at 50% 15%,#55353b 0%,#2c1b20 72%)}
 .good.tea{flex-direction:column;align-items:stretch;justify-content:flex-end}
 .good.tea img{position:relative;inset:auto;margin:64px auto 0;width:calc(100% - 40px);height:200px;flex:0 0 auto;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
@@ -380,7 +381,7 @@ footer .big{font:400 26px/1.3 var(--disp);color:#fff}
       <a class="ask" href="#batch">Запросить цену</a>
       <div class="t"><h3>Урюк и курага</h3><p>Урюк «Мирсанджали» с косточкой, «Бобои», «Мачалка». Курага: «Лимонка», «Хурмои», «Абрикос», сахарный сорт, а также PARVIZ в коробке.</p></div>
     </article>
-    <article class="good rv">
+    <article class="good split rv">
       <img src="img/kat-shipovnik.jpg" alt="Шиповник и чернослив в фасовке" loading="lazy">
       <a class="ask" href="#batch">Запросить цену</a>
       <div class="t"><h3>Шиповник, барбарис, яблоки</h3><p>Шиповник для чая и напитков, чёрный барбарис для кулинарии и приправ, сушёные яблоки для компотов и десертов.</p></div>
