@@ -24,9 +24,9 @@ TERMS = [
     ('Доставка в Казахстан', 'CPT до согласованного пункта назначения в Казахстане или DAP до вашего склада, по Incoterms 2020. Стоимость доставки считаем отдельно для каждой партии.'),
     ('Оплата', '30% предоплаты после подписания контракта, 70% после получения товара. Отсрочку платежа, аккредитив, банковскую гарантию или инкассо обсуждаем отдельно.'),
     ('Срок годности', 'Не менее 12 месяцев. При оптимальных условиях хранения до 3 лет, точный срок зависит от товара.'),
-    ('Фасовка сухофруктов', '200 г, 500 г, 1 кг и 5 кг. На каждой упаковке штрихкод.'),
+    ('Фасовка сухофруктов', 'От 200 г до 5 кг. Курагу, урюк и компотные смеси фасуем по 200 г, 500 г, 1 кг и 5 кг. На каждой упаковке штрихкод.'),
     ('Под вашей маркой', 'Крупным дистрибьюторам упаковываем товар под их торговой маркой.'),
-    ('Документы', 'HACCP, ISO 22000, сертификаты качества и соответствия, экспортные и товаросопроводительные документы по требованиям страны назначения.'),
+    ('Документы', 'Сертификаты качества и соответствия, экспортные и товаросопроводительные документы по требованиям страны назначения. Производство сертифицировано по HACCP и ISO 22000.'),
     ('Образцы', 'Даём на оценку.'),
     ('Дистрибьютор в Казахстане', 'Готовы назначить официального дистрибьютора. Эксклюзив на Казахстан обсуждаем: он зависит от объёмов закупок и плана продаж.'),
 ]
@@ -37,7 +37,7 @@ COMMON_FAQ = [
     ('Как оплатить поставку?', 'Базовые условия: 30% предоплаты после подписания контракта и 70% после получения товара. Отсрочку платежа, аккредитив, банковскую гарантию или инкассо обсуждаем отдельно, с учётом объёмов.'),
     ('Какой срок годности?', 'Не менее 12 месяцев. При оптимальных условиях хранения товар сохраняет качество до 3 лет, точный срок зависит от вида продукции.'),
     ('Можно получить образцы?', 'Да. Даём образцы на оценку до контракта.'),
-    ('Какие документы идут с партией?', 'Сертификаты HACCP и ISO 22000, сертификаты качества и соответствия, экспортные и товаросопроводительные документы по требованиям страны назначения. На каждой упаковке штрихкод, поэтому товар можно ставить в торговые сети.'),
+    ('Какие документы идут с партией?', 'Сертификаты качества и соответствия, экспортные и товаросопроводительные документы по требованиям страны назначения. Производство сертифицировано по HACCP и ISO 22000. Для продажи в Казахстане на этикетку добавляют текст на казахском языке.'),
     ('Можно стать официальным дистрибьютором в Казахстане?', 'Да. Готовы назначить официального дистрибьютора. Эксклюзив на Казахстан обсуждаем: он зависит от объёмов закупок и плана продаж.'),
     ('Куда вы уже отгружаете?', 'В Россию и Беларусь. Сейчас ищем дистрибьюторов в Казахстане и других странах Центральной Азии.'),
 ]
@@ -49,16 +49,16 @@ PRODUCTS = [
     desc='Курага оптом с завода в Канибадаме: «Лимонка», «Хурмои», «Абрикос», сахарный сорт, PARVIZ в коробке. Фасовка от 200 г до 5 кг, HACCP и ISO 22000.',
     h1='Курага оптом из&nbsp;Таджикистана',
     lead='Курагу делаем из отборных абрикосов Согдийской области. Завод в Канибадаме работает с 1929 года.',
-    sorts_h='Сорта кураги', sorts=['«Лимонка»','«Хурмои»','«Абрикос»','Сахарный сорт','PARVIZ в коробке'],
+    sorts_h='Что поставляем', sorts=['«Лимонка»','«Хурмои»','«Абрикос»','Сахарный сорт','PARVIZ в коробке'],
     rows=[('Калибр','Несколько калибров. Какой именно и по какой цене, указываем в прайсе.'),
           ('Сушка','Сушим так, чтобы сохранить вкус, цвет и аромат абрикоса.'),
           ('Кому подходит','Торговым сетям, оптовым покупателям, HoReCa.')],
-    aside='Курага — это абрикос без косточки. Абрикос, высушенный целиком с косточкой, называется урюком. <a href="/uryuk/">Подробнее об урюке</a>. Чем отличаются сорта и когда новый урожай, читайте в <a href="/stati/kuraga-uryuk-sorta-sezon/">статье о кураге и урюке</a>.',
+    aside='По ГОСТ курагой называют высушенные половинки абрикоса без косточки. Целый абрикос без косточки называется кайсой. Абрикос, высушенный целиком с косточкой, называется урюком. <a href="/uryuk/">Подробнее об урюке</a>. Чем отличаются сорта и когда новый урожай, читайте в <a href="/stati/kuraga-uryuk-sorta-sezon/">статье о кураге и урюке</a>.',
     faq=[('Какие сорта кураги вы поставляете?','«Лимонка», «Хурмои», «Абрикос», сахарный сорт и курагу PARVIZ в коробке.'),
          ('Сколько стоит курага оптом?','Цена зависит от сорта, калибра, фасовки и объёма, поэтому присылаем прайс под ваш запрос. Напишите в WhatsApp, какие сорта нужны и сколько тонн.'),
-         ('Чем курага отличается от урюка?','Курагу делают из абрикосов без косточки. Урюк сушат целиком, с косточкой.')],
+         ('Чем курага отличается от урюка?','Курагу делают из половинок абрикоса без косточки. Урюк сушат целиком, с косточкой.')],
     photo=('kat-uryuk-kuraga.jpg','Урюк и курага в фасовке Канибадама')),
-  dict(slug='uryuk', show=dict(h='Урюк в упаковке завода', p='Урюк сортируем и фасуем в Канибадаме. На пакете сорт и штрихкод, поэтому товар готов к полке.', cards=[('g/uryuk-mirsanjali.jpg','«Мирсанджали»','Урюк с косточкой, пакет 1 кг'),('g/uryuk-packs.jpg','Урюк и курага','Можно взять в одной поставке'),('g/assortment.jpg','Сухофрукты завода','Фасованный товар и развес')]),
+  dict(slug='uryuk', show=dict(h='Урюк в упаковке завода', p='Урюк сортируем и фасуем в Канибадаме. На пакете сорт и штрихкод.', cards=[('g/uryuk-mirsanjali.jpg','«Мирсанджали»','Урюк с косточкой, пакет 1 кг'),('g/uryuk-packs.jpg','Урюк двух сортов','«Мирсанджали» и «Бобои» в фасовке завода'),('g/assortment.jpg','Сухофрукты завода','Фасованный товар и развес')]),
     acc='урюк', menu='Урюк', img='items/uryuk.webp', fig='cut',
     title='Урюк оптом из Таджикистана от производителя',
     desc='Урюк оптом с завода в Канибадаме: «Мирсанджали» с косточкой, «Бобои», «Мачалка». Фасовка от 200 г до 5 кг, штрихкод, HACCP и ISO 22000.',
@@ -69,7 +69,7 @@ PRODUCTS = [
           ('Цена','Указываем в прайсе по сортам и фасовке.')],
     aside='Нужен абрикос без косточки? <a href="/kuraga/">Подробнее о кураге</a>. Сорта и сезон урожая: <a href="/stati/kuraga-uryuk-sorta-sezon/">статья о кураге и урюке</a>.',
     faq=[('Какие сорта урюка вы поставляете?','«Мирсанджали» с косточкой, «Бобои» и «Мачалка».'),
-         ('Чем урюк отличается от кураги?','Урюк — абрикос, высушенный с косточкой. Курагу делают из абрикосов без косточки.'),
+         ('Чем урюк отличается от кураги?','Урюк сушат целиком, с косточкой. Курагу делают из половинок абрикоса без косточки.'),
          ('Сколько стоит урюк оптом?','Присылаем прайс под ваш запрос: цена зависит от сорта, фасовки и объёма.')],
     photo=('kat-uryuk-kuraga.jpg','Урюк и курага в фасовке Канибадама')),
   dict(slug='chernosliv', show=dict(h='Где сушим и фасуем', p='Всё это делаем на заводе в Канибадаме. Для розницы фасуем от 200 г, для производств — до 5 кг.', cards=[('kat-dry.jpg','Сушка','В сушильном комплексе завода'),('kat-pack.jpg','Фасовка','Автоматическая линия с весовым дозатором')]),
@@ -78,7 +78,7 @@ PRODUCTS = [
     desc='Чернослив и сушёная слива оптом с завода в Канибадаме для розницы, кондитерских и пищевых производств. Фасовка от 200 г до 5 кг, HACCP и ISO 22000.',
     h1='Чернослив оптом из&nbsp;Таджикистана',
     lead='Сушёная слива и чернослив с завода в Канибадаме. Для розницы, кондитерских и пищевых производств.',
-    sorts_h='Что поставляем', sorts=['Чернослив','Сушёная слива'],
+    sorts_h='Что поставляем', sorts=['Чернослив','Сушёная слива'], pack='Фасовка от 200 г до 5 кг.',
     rows=[('Кому подходит','Рознице, кондитерским производствам, пищевой промышленности.'),
           ('Цена','Указываем в прайсе по позиции, фасовке и объёму.')],
     aside='В одной поставке с черносливом можно взять <a href="/kuraga/">курагу</a> и <a href="/uryuk/">урюк</a>.',
@@ -96,7 +96,7 @@ PRODUCTS = [
            ('Сушёные яблоки','Натуральные ломтики для компотов, десертов и пищевых смесей.')],
     rows=[('Кому подходит','Торговым сетям, оптовым покупателям, производителям чая, приправ и смесей.')],
     aside='Из этих позиций собираем и <a href="/kompot/">смеси для компота</a>.',
-    faq=[('Какая фасовка у шиповника, барбариса и яблок?','200 г, 500 г, 1 кг и 5 кг.'),
+    faq=[('Какая фасовка у шиповника, барбариса и яблок?','От 200 г до 5 кг. Вес пакетов указываем в прайсе.'),
          ('Для чего подходит чёрный барбарис?','Для кулинарии и производства приправ: у него кисло-сладкий вкус.')],
     photo=('kat-shipovnik.jpg','Шиповник и барбарис в фасовке Канибадама')),
   dict(slug='kompot', show=dict(h='Из чего собираем смесь', p='В смесь идут сухофрукты и ягоды завода. Пропорции подбираем под вашу рецептуру.', cards=[('g/kompot-mix.jpg','Смесь для компота','Сухофрукты и ягоды в одном пакете')]),
@@ -181,7 +181,8 @@ def footer_ru():
     <div><h3>Производство</h3><p>ООО «Канибадам»<br>Таджикистан, Согдийская область, г. Канибадам, ул. Маданият, 15</p><p><a href="/stati/">Журнал о сухофруктах</a></p><p><a href="/kk/">Қазақша</a> · <a href="/en/">English</a> · <a href="/zh/">中文</a></p></div>
     <div><h3>Представитель в Казахстане</h3><p class="big"><a href="https://wa.me/{WA}">+7 707 039 5167</a><br><a href="mailto:info@artifact-cis.com">info@artifact-cis.com</a></p><p>Artifact Agency, Алматы</p></div>
   </div>
-  <p class="fine">Консервный завод в Канибадаме работает с 25 августа 1929 года. Сертификаты HACCP и ISO 22000.</p>
+  <p class="fine">Консервный завод в Канибадаме работает с 25 августа 1929 года. Производство сертифицировано по HACCP и ISO 22000.</p>
+  <p class="fine">Фото цеха, сушки и товара в пакетах: ООО «Канибадам». Курага и чернослив без фона: Vecteezy. Урюк без фона: Miansari66, Wikimedia Commons, общественное достояние. Сушёные яблоки без фона: Tiia Monto, Wikimedia Commons, CC BY-SA 4.0. Шиповник: Xkmvch, Wikimedia Commons, CC0. Чернослив крупным планом: Emőke Dénes, Wikimedia Commons, CC BY-SA 4.0. Компотная смесь: Unsplash.</p>
 </footer>
 '''
 
@@ -224,7 +225,7 @@ def product_page(p):
     # ассортимент
     o += '<section class="paper">\n'
     if p.get('sorts'):
-        o += f'<div class="head"><h2>{p["sorts_h"]}</h2><p>Фасовка 200 г, 500 г, 1 кг и 5 кг.</p></div>\n'
+        o += f'<div class="head"><h2>{p["sorts_h"]}</h2><p>{p.get("pack", "Фасовка 200 г, 500 г, 1 кг и 5 кг.")}</p></div>\n'
         o += '<ul class="chips">' + ''.join(f'<li>{s}</li>' for s in p['sorts']) + '</ul>\n'
         o += '<dl class="rows" style="margin-top:36px">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in p['rows']) + '</dl>\n'
     else:
@@ -239,7 +240,7 @@ def product_page(p):
     o += f'<div class="{cls}" style="--n:{n}">'
     for f, t, c in sh['cards']:
         if f:
-            o += f'<figure{" class=cut" if f.startswith("items/") else ""}><img src="/img/{f}" alt="{esc(t)}, Канибадам" loading="lazy"><figcaption><b>{t}</b>{c}</figcaption></figure>'
+            o += f'<figure{" class=cut" if f.startswith("items/") else ""}><img src="/img/{f}" alt="{esc(t) if f.startswith("items/") else esc(t) + ", Канибадам"}" loading="lazy"><figcaption><b>{t}</b>{c}</figcaption></figure>'
         else:
             o += f'<figure class="txt"><div><b>{t}</b><p>{c}</p></div></figure>'
     o += '</div>\n</section>\n'
@@ -292,22 +293,23 @@ L = {
   terms=[('Order size','The optimal order is a full truck (22 t). Smaller lots are accepted; the price then depends on volume and logistics.'),('Prices and currency','Price list in USD. Settlement in KZT or RUB can be agreed.'),('Delivery to Kazakhstan','CPT to an agreed destination in Kazakhstan or DAP to your warehouse (Incoterms 2020). Freight is quoted separately for each lot.'),('Payment','30% prepayment after the contract is signed, 70% after you receive the goods. Deferred payment, L/C, bank guarantee or documentary collection can be discussed.'),('Shelf life','At least 12 months; up to 3 years under optimal storage conditions, depending on the product.'),('Packs','200 g, 500 g, 1 kg and 5 kg. A barcode on every pack.'),('Private label','We pack under the brand of large distributors.'),('Documents','HACCP, ISO 22000, quality and conformity certificates, export and shipping documents as required by the destination country.'),('Samples','Available for evaluation.'),('Distribution in Kazakhstan','We are ready to appoint an official distributor. Exclusivity for Kazakhstan can be discussed and depends on purchase volumes and the sales plan.')],
   faq_h='Buyer questions', faq_p='Short answers about the factory, products and terms.',
   faq=[('Who are you?','Kanibadam LLC is a canning factory in Kanibadam, Sughd region, Tajikistan, in operation since 25 August 1929. Sorting, processing, drying and packing are done at our own plant.'),
-       ('What is the difference between kuraga (dried apricots) and uryuk?','Kuraga is made from pitted apricots. Uryuk is the whole apricot dried with the pit.'),
-       ('Which certificates and documents do you provide?','HACCP and ISO 22000, quality and conformity certificates, export and shipping documents as required by the destination country.'),
+       ('What is the difference between kuraga (dried apricots) and uryuk?','Kuraga is dried apricot halves without the pit. Uryuk is the whole apricot dried with the pit.'),
+       ('Which certificates and documents do you provide?','Quality and conformity certificates, export and shipping documents as required by the destination country. Production is certified to HACCP and ISO 22000.'),
        ('Can you pack under our brand?','Yes, for large distributors we pack under their trademark.'),
        ('What order size do you prefer?','The optimal order is a full truck, 22 t. Smaller lots are accepted; the price then depends on volume and logistics.'),
        ('What are the payment terms?','Standard terms: 30% prepayment after the contract is signed and 70% after you receive the goods. Deferred payment, L/C, bank guarantee or documentary collection can be discussed depending on volumes.'),
        ('Which Incoterms do you offer for Kazakhstan?','CPT to an agreed destination in Kazakhstan or DAP to your warehouse, Incoterms 2020. Freight is quoted separately for each lot. The price list is in USD; KZT or RUB can be agreed.'),
        ('What is the shelf life?','At least 12 months. Under optimal storage conditions the products keep their quality for up to 3 years, depending on the product.'),
        ('Can we become your official distributor in Kazakhstan?','Yes. We are ready to appoint an official distributor. Exclusivity can be discussed and depends on purchase volumes and the sales plan.'),
-       ('Where do you ship now?','To Russia and Belarus. We are looking for distributors in Kazakhstan, Central Asia and other markets.'),
+       ('Where do you ship now?','To Russia and Belarus. We are looking for distributors in Kazakhstan and other Central Asian countries.'),
        ('How can we get a price list?','Message our representative in Kazakhstan on WhatsApp +7 707 039 5167 or email info@artifact-cis.com. Tell us the products, pack size, volume and destination country.')],
   ask_h='Get the price list', ask_p='Tell us the products, pack size, volume and destination country. Our representative in Kazakhstan (Artifact Agency, Almaty) replies in English and Russian.',
   f_prod='Factory', f_addr='Kanibadam LLC<br>15 Madaniyat St, Kanibadam, Sughd region, Tajikistan', f_rep='Representative in Kazakhstan', f_ru='Русская версия', f_ag='Artifact Agency, Almaty',
-  fine='Canning factory in Kanibadam since 25 August 1929. HACCP and ISO 22000 certified.'),
+  fine='Canning factory in Kanibadam since 25 August 1929. HACCP and ISO 22000 certified.',
+  credits='Photo credits: factory, drying and packed goods, Kanibadam LLC. Dried apricot and prune cutouts, Vecteezy. Uryuk cutout, Miansari66, Wikimedia Commons, public domain. Rose hips, Xkmvch, Wikimedia Commons, CC0. Compote mix, Unsplash.'),
  'zh': dict(
   title='塔吉克斯坦杏干、干果批发 | Kanibadam 卡尼巴达姆工厂',
-  desc='塔吉克斯坦卡尼巴达姆罐头厂，1929年投产，批发杏干、带核杏干（Uryuk）、西梅干、玫瑰果、黑伏牛花、苹果干和混合干果，通过HACCP、ISO 22000认证。',
+  desc='塔吉克斯坦卡尼巴达姆罐头厂，1929年投产，批发杏干、带核杏干（Uryuk）、西梅干、玫瑰果、黑果小檗、苹果干和混合干果，通过HACCP、ISO 22000认证。',
   mark='Kanibadam', marksub='塔吉克斯坦干果批发', crumbs='塔吉克斯坦 · 卡尼巴达姆',
   h1='塔吉克斯坦干果批发',
   lead='Kanibadam（卡尼巴达姆）罐头厂位于塔吉克斯坦索格德州，1929年8月25日投产。分拣、加工、烘干和包装都在自有工厂完成，原料向索格德州经过筛选的农户采购。我们正在寻找经销商和批发采购商。',
@@ -317,7 +319,7 @@ L = {
   prods=[('杏干（去核）','品种：Limonka、Khurmoi、Abrikos、糖型品种，以及盒装PARVIZ。多种果径等级。'),
          ('带核杏干（Uryuk）','整颗带核干制的杏：Mirsanjali、Boboi、Machalka。塔吉克斯坦传统干果。'),
          ('西梅干和李子干','适用于零售、糕点生产和食品工业。'),
-         ('玫瑰果、黑伏牛花（黑小檗）、苹果干','用于花果茶、饮品、调味料、煮水干果和混合干果。'),
+         ('玫瑰果、黑果小檗、苹果干','用于花果茶、饮品、调味料、煮水干果和混合干果。'),
          ('煮水干果混合装','煮水饮用的干果和浆果混合包。混合配比与客户商定，包装规格：200克、500克、1公斤、5公斤。'),
          ('罐头、香料、茶','葡萄叶、杏汁、番茄、腌黄瓜、阿吉卡辣酱。Eco系列香料粉。NISSA茶，共77个品种。')],
   proc_h='生产流程', proc_p='所有环节都在卡尼巴达姆工厂完成。',
@@ -327,7 +329,7 @@ L = {
   faq_h='常见问题', faq_p='关于工厂、产品和合作条件的简要回答。',
   faq=[('公司简介','Kanibadam有限责任公司（ООО «Канибадам»）是塔吉克斯坦索格德州卡尼巴达姆市的罐头厂，1929年8月25日投产。分拣、加工、烘干和包装都在自有工厂完成。'),
        ('杏干和带核杏干（Uryuk）有什么区别？','杏干（Kuraga）由去核的杏制成。Uryuk则是整颗带核干制的杏。'),
-       ('工厂提供哪些认证和文件？','HACCP和ISO 22000证书，质量证书和合格证明，以及符合目的国要求的出口和随货单据。'),
+       ('工厂提供哪些认证和文件？','质量证书和合格证明，以及符合目的国要求的出口和随货单据。工厂已通过HACCP和ISO 22000认证。'),
        ('可以贴牌吗？','可以，我们可为大型经销商以其自有商标进行包装（贴牌）。'),
        ('建议的订货批量是多少？','最佳订货批量为整车22吨。小批量订单也接受，价格将视数量和物流费用而定。'),
        ('用什么货币报价？','报价单以美元计价，也可商定以坚戈或卢布结算。'),
@@ -335,11 +337,12 @@ L = {
        ('能否成为哈萨克斯坦官方经销商？','可以。我们愿意在哈萨克斯坦指定官方经销商。独家经销权可以商谈，取决于采购量和销售计划。'),
        ('付款条件是什么？','基本条件：签订合同后预付30%，收货后支付70%。延期付款、信用证、银行保函或跟单托收可根据采购量另行协商。'),
        ('保质期多长？','不少于12个月。在最佳储存条件下可保持品质达3年，具体视产品而定。'),
-       ('目前出口到哪些国家？','俄罗斯和白俄罗斯。我们正在寻找哈萨克斯坦、中亚及其他市场的经销商。'),
+       ('目前出口到哪些国家？','俄罗斯和白俄罗斯。我们正在寻找哈萨克斯坦及中亚其他国家的经销商。'),
        ('如何获取报价？','请通过WhatsApp +7 707 039 5167 或邮箱 info@artifact-cis.com 联系我们在哈萨克斯坦的代表，并说明产品、包装、数量和目的国。')],
   ask_h='索取报价单', ask_p='请告诉我们产品、包装规格、数量和目的国。我们在哈萨克斯坦的代表（Artifact Agency，阿拉木图）用英文和俄文回复。',
   f_prod='工厂', f_addr='Kanibadam有限责任公司<br>塔吉克斯坦 索格德州 卡尼巴达姆市 Madaniyat街15号', f_rep='哈萨克斯坦代表', f_ru='Русская версия', f_ag='Artifact Agency（阿拉木图）',
-  fine='卡尼巴达姆罐头厂，1929年8月25日投产。HACCP、ISO 22000认证。'),
+  fine='卡尼巴达姆罐头厂，1929年8月25日投产。HACCP、ISO 22000认证。',
+  credits='图片来源：车间、烘干和包装产品照片由Kanibadam LLC提供；杏干和西梅干抠图来自Vecteezy；带核杏干抠图：Miansari66，Wikimedia Commons，公有领域；玫瑰果：Xkmvch，Wikimedia Commons，CC0；混合干果：Unsplash。'),
 }
 PROD_IMG = ['items/kuraga.webp','items/uryuk.webp','items/prune.webp','g/shipovnik-hero.jpg','mix.jpg','kat-tea-packs.webp']
 _kk = os.path.join(os.path.dirname(__file__), 'l_kk.json')
@@ -349,7 +352,7 @@ ALTS = [('ru', SITE+'/'), ('kk', SITE+'/kk/'), ('en', SITE+'/en/'), ('zh', SITE+
 def lang_page(lang):
     t = L[lang]; url = f'{SITE}/{lang}/'
     schema = ld({'@context':'https://schema.org','@graph':[
-        {'@type':'Organization','name':'Kanibadam LLC (ООО «Канибадам»)','url':SITE+'/','foundingDate':'1929',
+        {'@type':'Organization','name':'Kanibadam LLC (ООО «Канибадам»)','url':SITE+'/','description':'Cannery in Kanibadam, Tajikistan. The plant has operated since 25 August 1929.',
          'address':{'@type':'PostalAddress','streetAddress':'15 Madaniyat St','addressLocality':'Kanibadam','addressRegion':'Sughd','addressCountry':'TJ'},
          'contactPoint':{'@type':'ContactPoint','telephone':'+77070395167','email':'info@artifact-cis.com','contactType':'sales','availableLanguage':['en','ru']}},
         {'@type':'FAQPage','inLanguage':lang,'mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in t['faq']]}]})
@@ -397,6 +400,7 @@ def lang_page(lang):
     <div><h3>RU · ҚАЗ · EN · 中文</h3><p><a href="/">{t["f_ru"]}</a><br><a href="/kk/">Қазақша</a><br><a href="/en/">English</a><br><a href="/zh/">中文</a></p></div>
   </div>
   <p class="fine">{t["fine"]}</p>
+  <p class="fine">{t["credits"]}</p>
 </footer>
 </body>
 </html>
