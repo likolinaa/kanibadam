@@ -42,6 +42,8 @@ COMMON_FAQ = [
     ('Куда вы уже отгружаете?', 'В Россию и Беларусь. Сейчас ищем дистрибьюторов в Казахстане и других странах Центральной Азии.'),
 ]
 
+FRUIT_TEA = ['Клубника со сливками', 'Дикая вишня', 'Таёжный сбор', 'Гранат', 'Милый фрукт', 'Манго-маракуйя', 'Манговый рай', 'Сокровища шейха', 'Семь красавиц', 'Грёзы султана', 'Малина с мятой', 'Мохито', 'Утренний Самарканд', 'Айва с персиком', '1001 ночь', 'Фруктовая фантазия', 'Граф чай', 'Брызги шампанского']
+
 PRODUCTS = [
   dict(slug='kuraga', show=dict(h='Как делаем курагу', p='Берём отборные абрикосы Согдийской области. Перебираем, обрабатываем и фасуем на заводе в Канибадаме.', cards=[('kat-sort.jpg','Отбор','Плоды отбирают вручную на конвейере'),('kat-wash.jpg','Обработка','Половинки абрикоса идут по технологической линии'),('g/kuraga-packs.jpg','В фасовке','Пакеты от 200 г до 5 кг, на каждом штрихкод')]),
     acc='курагу', menu='Курага', img='items/kuraga.webp', fig='cut',
@@ -111,21 +113,42 @@ PRODUCTS = [
     faq=[('Можно заказать смесь по своему составу?','Да. Состав и фасовку подбираем под вашу задачу.'),
          ('Какая фасовка у компотной смеси?','200 г, 500 г, 1 кг и 5 кг.')],
     photo=None),
-  dict(slug='konservy-chai', show=dict(h='Фруктовый чай NISSA TEA', p='Пачки по 150 г. Здесь часть вкусов. Полный список чая, 77 наименований, присылаем с прайсом.', tea=True, cards=[('g/tea-1.jpg','Клубника со сливками','150 г'),('g/tea-2.jpg','Дикая вишня','150 г'),('g/tea-3.jpg','Таёжный сбор','150 г'),('g/tea-4.jpg','Милый фрукт','150 г'),('g/tea-5.jpg','Манго-маракуйя','150 г'),('g/tea-6.jpg','Манговый рай','150 г'),('g/tea-7.jpg','Сокровища шейха','150 г')]),
-    acc='консервы, специи и чай', menu='Консервы и чай', img='kat-tea-packs.webp', fig='cut',
-    title='Консервы, специи и чай NISSA TEA оптом',
-    desc='Консервы, молотые специи серии «Эко» и чай NISSA TEA (77 наименований) оптом от консервного завода в Канибадаме, который работает с 1929 года.',
-    h1='Консервы, специи и чай NISSA TEA оптом',
-    lead='Консервный завод в Канибадаме работает с 1929 года. Кроме сухофруктов поставляем консервы, молотые специи серии «Эко» и чай NISSA TEA.',
-    items=[('Консервы','Виноградные листья, абрикосовый сок, томаты, маринованные огурцы, аджика и овощные закуски.'),
-           ('Специи серии «Эко»','Кориандр, чили, паприка, куркума, чёрный перец, зира. Упаковка дой-пак с многоразовой zip-застёжкой. Есть и бобовые: маш.'),
-           ('Чай NISSA TEA','77 наименований: фруктовый, зелёный, улун, травяной. Фруктовый чай по 150 г, травяной — бессмертник 60 г, чабрец 80 г, липа 50 г.')],
-    rows=[('Фасовка и сроки годности','Указаны в спецификации, присылаем по запросу.'),
-          ('Полный список чая','Присылаем с ценами в прайсе.')],
-    aside='Основной товар завода — сухофрукты: <a href="/kuraga/">курага</a>, <a href="/uryuk/">урюк</a>, <a href="/chernosliv/">чернослив</a>.',
+  dict(slug='chai', nav='Чай', menu='Чай NISSA TEA', acc='чай NISSA TEA', img='kat-tea-packs.webp', fig='cut',
+    title='Чай NISSA TEA оптом из Таджикистана',
+    desc='Чай NISSA TEA оптом: 77 наименований фруктового, зелёного, травяного чая и улуна. Фруктовый чай в пачках по 150 г. Поставщик: консервный завод в Канибадаме, Таджикистан.',
+    h1='Чай NISSA TEA оптом',
+    lead='Коллекция NISSA TEA: 77 наименований фруктового, зелёного, травяного чая и улуна. Фруктовый чай, зелёный чай и улун в каталоге идут в пачках по 150&nbsp;г.',
+    body=dict(h='Чай NISSA TEA', p='В ассортименте 77 наименований: фруктовый, зелёный, травяной чай и улун. На этой странице 23 из них. Полный список и цены присылаем в прайсе.',
+      tea=[('Фруктовый чай, 150&nbsp;г', FRUIT_TEA), ('Зелёный чай и улун, 150&nbsp;г', ['Жасмин','Молочный улун']), ('Травяной чай', ['Бессмертник, 60&nbsp;г','Чабрец, 80&nbsp;г','Липа, 50&nbsp;г'])]),
+    show=dict(h='Пачки NISSA TEA', p='Семь вкусов фруктового чая, 150&nbsp;г.', tea=True, cards=[('g/tea-1.jpg','Клубника со сливками','150 г'),('g/tea-2.jpg','Дикая вишня','150 г'),('g/tea-3.jpg','Таёжный сбор','150 г'),('g/tea-4.jpg','Милый фрукт','150 г'),('g/tea-5.jpg','Манго-маракуйя','150 г'),('g/tea-6.jpg','Манговый рай','150 г'),('g/tea-7.jpg','Сокровища шейха','150 г')]),
+    aside='Сухофрукты завода описаны на отдельных страницах: <a href="/kuraga/">курага</a>, <a href="/uryuk/">урюк</a> и <a href="/chernosliv/">чернослив</a>.',
     faq=[('Сколько наименований чая NISSA TEA?','77 наименований: фруктовый, зелёный, улун и травяной чай. Полный список присылаем с прайсом.'),
-         ('Какие специи вы поставляете?','Молотые кориандр, чили, паприку, куркуму, чёрный перец и зиру в дой-паке с zip-застёжкой.')],
-    photo=None),
+         ('Какая фасовка у чая?','Фруктовый чай, зелёный чай и улун: пачки по 150 г. Травяной чай: бессмертник 60 г, чабрец 80 г, липа 50 г.')],
+    lite=True),
+  dict(slug='specii', nav='Специи', menu='Специи', acc='специи серии «Эко»', img='g/specii-eko.webp', fig='cut wide',
+    title='Молотые специи оптом из Таджикистана, серия «Эко»',
+    desc='Молотые специи серии «Эко» оптом в дой-паке с zip-застёжкой: кориандр, чили, паприка, куркума и чёрный перец. Производитель: консервный завод в Канибадаме, Таджикистан.',
+    h1='Специи оптом из&nbsp;Таджикистана',
+    lead='Молотые специи серии «Эко» в дой-паке с многоразовой zip-застёжкой. Их выпускает консервный завод в Канибадаме, в Согдийской области Таджикистана.',
+    body=dict(h='Молотые специи серии «Эко»', p='Упаковка: дой-пак с многоразовой zip-застёжкой. Фасовку уточняем по запросу.',
+      chips=['Кориандр','Чили','Паприка','Куркума','Чёрный перец'], sub='Ещё в серии «Эко»', chips2=['Зира','Маш']),
+    show=None,
+    aside='Сухофрукты завода описаны на отдельных страницах: <a href="/kuraga/">курага</a>, <a href="/uryuk/">урюк</a> и <a href="/chernosliv/">чернослив</a>.',
+    faq=[('Какие специи вы поставляете?','Поставляем молотые специи серии «Эко»: кориандр, чили, паприку, куркуму и чёрный перец, все в дой-паке с многоразовой zip-застёжкой. В той же серии есть зира и маш.'),
+         ('Какая упаковка у специй?','Дой-пак с многоразовой zip-застёжкой. Фасовку уточняем по запросу.')],
+    lite=True),
+  dict(slug='konservy', nav='Консервы', menu='Консервы', acc='консервы', img=None, fig='hlist',
+    title='Консервы оптом из Таджикистана от завода в Канибадаме',
+    desc='Консервы оптом от завода, который работает в Канибадаме (Таджикистан) с 1929 года. В ассортименте виноградные листья, абрикосовый сок, томаты, огурцы, аджика и овощные закуски.',
+    h1='Консервы оптом из&nbsp;Таджикистана',
+    lead='Завод в Канибадаме работает с 25 августа 1929 года. Кроме сухофруктов, он выпускает консервы.',
+    hero_list=['Виноградные листья консервированные','Абрикосовый сок натуральный','Томаты консервированные','Огурцы маринованные и консервированные','Аджика и овощные закуски'],
+    body=dict(h='Спецификация', p='По запросу присылаем спецификацию с составом, фасовкой и сроком годности каждой позиции.'),
+    show=None,
+    aside='Сухофрукты завода описаны на отдельных страницах: <a href="/kuraga/">курага</a>, <a href="/uryuk/">урюк</a> и <a href="/chernosliv/">чернослив</a>.',
+    faq=[('Какие консервы выпускает завод?','Завод выпускает виноградные листья, натуральный абрикосовый сок, томаты, маринованные и консервированные огурцы, аджику и овощные закуски.'),
+         ('Где посмотреть состав и сроки годности?','Состав и срок годности каждой позиции есть в спецификации. Присылаем её по запросу.')],
+    lite=True),
 ]
 
 def esc(s): return html.escape(s, quote=True)
@@ -163,7 +186,7 @@ def head(lang, title, desc, url, alts=None, extra=''):
 '''
 
 def topbar_ru(active=None):
-    nav = ''.join(f'<a href="/{p["slug"]}/"{" aria-current=page" if p["slug"]==active else ""}>{p["menu"]}</a>' for p in PRODUCTS[:5])
+    nav = ''.join(f'<a href="/{p["slug"]}/"{" aria-current=page" if p["slug"]==active else ""}>{p.get("nav", p["menu"])}</a>' for p in PRODUCTS)
     nav += f'<a class="jn" href="/stati/"{" aria-current=page" if active=="stati" else ""}>Журнал</a>'
     return f'''<header class="top">
   <a class="mark" href="/">Канибадам<small>сухофрукты оптом</small></a>
@@ -196,10 +219,44 @@ def strip_tags(s):
 def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + '</script>\n'
 
+LITE_SKIP = ('Срок годности', 'Фасовка сухофруктов', 'Под вашей маркой')
+
+def more_pic(q):
+    if q.get('img'):
+        return f'<img src="/img/{q["img"]}" alt="" loading="lazy">'
+    return f'<i class="ph" aria-hidden="true">{q["menu"][0]}</i>'
+
+def hero_fig(p, alt):
+    if p.get('hero_list'):
+        return '<figure class="hlist"><ul>' + ''.join(f'<li>{x}</li>' for x in p['hero_list']) + '</ul></figure>'
+    return f'<figure class="{p["fig"]}"><img src="/img/{p["img"]}" alt="{esc(alt)}" width="600" height="480"></figure>'
+
+def body_html(b):
+    o = f'<div class="head"><h2>{b["h"]}</h2><p>{b["p"]}</p></div>\n'
+    if b.get('chips'):
+        o += '<ul class="chips">' + ''.join(f'<li>{x}</li>' for x in b['chips']) + '</ul>\n'
+    if b.get('chips2'):
+        o += f'<p class="sub">{b["sub"]}</p><ul class="chips alt">' + ''.join(f'<li>{x}</li>' for x in b['chips2']) + '</ul>\n'
+    if b.get('tea'):
+        o += '<div class="tlist">' + ''.join(f'<div{" class=fr" if len(items) > 9 else ""}><h3>{h}</h3><ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul></div>' for h, items in b['tea']) + '</div>\n'
+    return o
+
+def show_html(sh):
+    n = len(sh['cards'])
+    o = f'<section>\n<div class="head"><h2>{sh["h"]}</h2><p>{sh["p"]}</p></div>\n'
+    cls = 'gal tea' if sh.get('tea') else ('gal one' if n == 1 else 'gal')
+    o += f'<div class="{cls}" style="--n:{n}">'
+    for f, t, c in sh['cards']:
+        if f:
+            o += f'<figure{" class=cut" if f.startswith("items/") else ""}><img src="/img/{f}" alt="{esc(t) if f.startswith("items/") else esc(t) + ", Канибадам"}" loading="lazy"><figcaption><b>{t}</b>{c}</figcaption></figure>'
+        else:
+            o += f'<figure class="txt"><div><b>{t}</b><p>{c}</p></div></figure>'
+    return o + '</div>\n</section>\n'
+
 def product_page(p):
     url = f'{SITE}/{p["slug"]}/'
     name_plain = strip_tags(p['h1'])
-    faq = p['faq'] + COMMON_FAQ
+    faq = p['faq'] + ([q for q in COMMON_FAQ if q[0] != 'Какой срок годности?'] if p.get('lite') else COMMON_FAQ)
     schema = ld({'@context':'https://schema.org','@graph':[
         {'@type':'BreadcrumbList','itemListElement':[
             {'@type':'ListItem','position':1,'name':'Главная','item':SITE+'/'},
@@ -219,12 +276,14 @@ def product_page(p):
     <p class="lead">{p["lead"]}</p>
     <div class="btns"><a class="btn" href="{req}" target="_blank" rel="noopener">Запросить прайс в WhatsApp</a><a class="btn ghost" href="/#batch">Собрать пробную партию</a></div>
   </div>
-  <figure class="{p["fig"]}"><img src="/img/{p["img"]}" alt="{esc(alt)}" width="600" height="480"></figure>
+  {hero_fig(p, alt)}
 </div>
 '''
     # ассортимент
     o += '<section class="paper">\n'
-    if p.get('sorts'):
+    if p.get('body'):
+        o += body_html(p['body'])
+    elif p.get('sorts'):
         o += f'<div class="head"><h2>{p["sorts_h"]}</h2><p>{p.get("pack", "Фасовка 200 г, 500 г, 1 кг и 5 кг.")}</p></div>\n'
         o += '<ul class="chips">' + ''.join(f'<li>{s}</li>' for s in p['sorts']) + '</ul>\n'
         o += '<dl class="rows" style="margin-top:36px">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in p['rows']) + '</dl>\n'
@@ -233,26 +292,18 @@ def product_page(p):
         o += '<div class="items">' + ''.join(f'<article><h3>{a}</h3><p>{b}</p></article>' for a, b in p['items']) + '</div>\n'
         o += '<dl class="rows" style="margin-top:36px">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in p['rows']) + '</dl>\n'
     o += f'<p class="note">{p["aside"]}</p>\n</section>\n'
-    # свой блок с фото у каждой страницы
-    sh = p['show']; n = len(sh['cards'])
-    o += f'<section>\n<div class="head"><h2>{sh["h"]}</h2><p>{sh["p"]}</p></div>\n'
-    cls = 'gal tea' if sh.get('tea') else ('gal one' if n == 1 else 'gal')
-    o += f'<div class="{cls}" style="--n:{n}">'
-    for f, t, c in sh['cards']:
-        if f:
-            o += f'<figure{" class=cut" if f.startswith("items/") else ""}><img src="/img/{f}" alt="{esc(t) if f.startswith("items/") else esc(t) + ", Канибадам"}" loading="lazy"><figcaption><b>{t}</b>{c}</figcaption></figure>'
-        else:
-            o += f'<figure class="txt"><div><b>{t}</b><p>{c}</p></div></figure>'
-    o += '</div>\n</section>\n'
+    if p.get('show'):
+        o += show_html(p['show'])
     # условия
     o += '<section class="paper">\n<div class="head"><h2>Условия для оптовых покупателей</h2><p>Прайс, спецификации и условия доставки присылаем под ваш запрос.</p></div>\n'
-    o += '<dl class="rows">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in TERMS) + '</dl>\n</section>\n'
+    terms = [t for t in TERMS if t[0] not in LITE_SKIP] if p.get('lite') else TERMS
+    o += '<dl class="rows">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in terms) + '</dl>\n</section>\n'
     # вопросы
     o += f'<section>\n<div class="head"><h2>Вопросы покупателей</h2><p>Не нашли ответа? Напишите в WhatsApp: ответит представитель в Казахстане.</p></div>\n{faq_html(faq)}\n</section>\n'
     # другие товары
     others = [q for q in PRODUCTS if q['slug'] != p['slug']]
     o += '<section class="paper">\n<div class="head"><h2>Другие товары</h2><p>Несколько категорий в одной поставке.</p></div>\n<div class="more">'
-    o += ''.join(f'<a href="/{q["slug"]}/"><img src="/img/{q["img"]}" alt="" loading="lazy"><span>{q["menu"]}<small>оптом из Таджикистана</small></span></a>' for q in others)
+    o += ''.join(f'<a href="/{q["slug"]}/">{more_pic(q)}<span>{q["menu"]}<small>оптом из Таджикистана</small></span></a>' for q in others)
     o += '</div>\n</section>\n'
     o += f'''<section class="ask">
 <div class="head"><h2>Пришлём прайс на&nbsp;{p["acc"]}</h2><p>Напишите, какие позиции, фасовку и объём рассматриваете, и в какую страну нужна поставка.</p></div>
@@ -266,9 +317,22 @@ def product_page(p):
     open(os.path.join(d, 'index.html'), 'w', encoding='utf8').write(o)
     return url
 
+def old_split_page():
+    # прежняя общая страница /konservy-chai/ разделена на три: оставляем указатель, без индексации
+    url = f'{SITE}/konservy-chai/'
+    o = head('ru', 'Консервы, специи и чай NISSA TEA | Канибадам', 'Консервы, специи и чай NISSA TEA теперь на отдельных страницах.', url, extra='<meta name="robots" content="noindex, follow">\n')
+    o += topbar_ru()
+    o += '<main>\n<section class="paper">\n<div class="head"><h2>Консервы, специи и чай теперь на отдельных страницах</h2><p>Выберите раздел.</p></div>\n<div class="more">'
+    o += ''.join(f'<a href="/{q["slug"]}/">{more_pic(q)}<span>{q["menu"]}<small>оптом из Таджикистана</small></span></a>' for q in PRODUCTS if q['slug'] in ('chai', 'specii', 'konservy'))
+    o += '</div>\n</section>\n</main>\n' + footer_ru() + '</body>\n</html>\n'
+    d = os.path.join(ROOT, 'konservy-chai'); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf8').write(o)
+    return url
+
 if __name__ == '__main__':
     for p in PRODUCTS:
         print(product_page(p))
+    print(old_split_page())
 
 # ---------- языковые версии ----------
 L = {

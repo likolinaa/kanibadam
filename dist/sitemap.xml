@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tajikfruit.com/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tajikfruit.com/"/>
     <xhtml:link rel="alternate" hreflang="kk" href="https://tajikfruit.com/kk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tajikfruit.com/en/"/>
@@ -30,8 +30,16 @@
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://tajikfruit.com/konservy-chai/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <loc>https://tajikfruit.com/chai/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://tajikfruit.com/specii/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://tajikfruit.com/konservy/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://tajikfruit.com/en/</loc>
