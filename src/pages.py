@@ -89,7 +89,7 @@ PRODUCTS = [
          ('Сколько стоит чернослив оптом?','Присылаем прайс под ваш запрос: цена зависит от фасовки и объёма.')],
     photo=('prune.jpg','Чернослив крупным планом')),
   dict(slug='shipovnik', show=dict(h='Шиповник, барбарис и яблоки', p='Шиповник и барбарис фасуем в пакеты с этикеткой и штрихкодом, от 200 г до 5 кг.', cards=[('cat/shipovnik-1.webp','Шиповник','Целые плоды, пакет 200 г'),('g/barbaris-packs.jpg','Чёрный барбарис','Сушёный, пакет 1 кг'),('items/apple.webp','Сушёные яблоки','Ломтики, фасовка от 200 г до 5 кг')]),
-    acc='шиповник, барбарис и яблоки', menu='Шиповник', img='cat/shipovnik-cut.webp', fig='cut',
+    acc='шиповник, барбарис и яблоки', menu='Шиповник', img='cat/shipovnik-wh.webp', fig='photo',
     title='Шиповник, чёрный барбарис и сушёные яблоки оптом',
     desc='Шиповник, чёрный барбарис и сушёные яблоки оптом из Таджикистана для чая, приправ, компотов и смесей. Фасовка от 200 г до 5 кг.',
     h1='Шиповник, барбарис и сушёные яблоки оптом',
@@ -103,7 +103,7 @@ PRODUCTS = [
          ('Для чего подходит чёрный барбарис?','Для кулинарии и производства приправ: у него кисло-сладкий вкус.')],
     photo=('kat-shipovnik.jpg','Шиповник и барбарис в фасовке Канибадама')),
   dict(slug='kompot', show=None,
-    acc='компотные смеси', menu='Компотные смеси', img='cat/kompot-cut.webp', fig='cut',
+    acc='компотные смеси', menu='Компотные смеси', img='cat/kompot-wh.webp', fig='photo',
     title='Смесь для компота оптом из Таджикистана',
     desc='Смесь сухофруктов для компота оптом: состав и фасовку собираем под сеть или оптового покупателя. 200 г, 500 г, 1 кг, 5 кг.',
     h1='Смесь сухофруктов для&nbsp;компота оптом',
@@ -414,7 +414,7 @@ L = {
   fine='卡尼巴达姆罐头厂，1929年8月25日投产。HACCP、ISO 22000认证。',
   credits='图片来源：车间、烘干和包装产品照片由Kanibadam LLC提供；杏干和西梅干抠图来自Vecteezy；带核杏干抠图：Miansari66，Wikimedia Commons，公有领域。'),
 }
-PROD_IMG = ['items/kuraga.webp','items/uryuk.webp','items/prune.webp','cat/shipovnik-cut.webp','cat/kompot-cut.webp','kat-tea-packs.webp']
+PROD_IMG = ['items/kuraga.webp','items/uryuk.webp','items/prune.webp','cat/shipovnik-wh.webp','cat/kompot-wh.webp','kat-tea-packs.webp']
 _kk = os.path.join(os.path.dirname(__file__), 'l_kk.json')
 if os.path.exists(_kk): L['kk'] = json.load(open(_kk, encoding='utf8'))
 ALTS = [('ru', SITE+'/'), ('kk', SITE+'/kk/'), ('en', SITE+'/en/'), ('zh', SITE+'/zh/'), ('x-default', SITE+'/')]
