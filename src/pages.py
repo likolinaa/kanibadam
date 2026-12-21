@@ -173,7 +173,7 @@ def head(lang, title, desc, url, alts=None, extra=''):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
 {alt}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#2A1A20">
+<meta name="theme-color" content="#1A1A1A">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{og_loc}">
 <meta property="og:site_name" content="Канибадам · Kanibadam">
