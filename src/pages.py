@@ -2,6 +2,7 @@
 # Запуск: python3 src/pages.py  (из корня kanibadam-site)
 import json, os, html
 from urllib.parse import quote
+import catalog
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'dist')
 SITE = 'https://tajikfruit.com'
@@ -60,7 +61,7 @@ PRODUCTS = [
          ('Сколько стоит курага оптом?','Цена зависит от сорта, калибра, фасовки и объёма, поэтому присылаем прайс под ваш запрос. Напишите в WhatsApp, какие сорта нужны и сколько тонн.'),
          ('Чем курага отличается от урюка?','Курагу делают из половинок абрикоса без косточки. Урюк сушат целиком, с косточкой.')],
     photo=('kat-uryuk-kuraga.jpg','Урюк и курага в фасовке Канибадама')),
-  dict(slug='uryuk', show=dict(h='Урюк в упаковке завода', p='Урюк сортируем и фасуем в Канибадаме. На пакете сорт и штрихкод.', cards=[('g/uryuk-mirsanjali.jpg','«Мирсанджали»','Урюк с косточкой, пакет 1 кг'),('g/uryuk-packs.jpg','Урюк двух сортов','«Мирсанджали» и «Бобои» в фасовке завода'),('g/assortment.jpg','Сухофрукты завода','Фасованный товар и развес')]),
+  dict(slug='uryuk', show=None,
     acc='урюк', menu='Урюк', img='items/uryuk.webp', fig='cut',
     title='Урюк оптом из Таджикистана от производителя',
     desc='Урюк оптом с завода в Канибадаме: «Мирсанджали» с косточкой, «Бобои», «Мачалка». Фасовка от 200 г до 5 кг, штрихкод, HACCP и ISO 22000.',
@@ -87,8 +88,8 @@ PRODUCTS = [
     faq=[('Для каких производств подходит чернослив?','Для кондитерских и пищевых производств, а также для розницы: фасуем от 200 г.'),
          ('Сколько стоит чернослив оптом?','Присылаем прайс под ваш запрос: цена зависит от фасовки и объёма.')],
     photo=('prune.jpg','Чернослив крупным планом')),
-  dict(slug='shipovnik', show=dict(h='Шиповник, барбарис и яблоки', p='Шиповник и барбарис фасуем в пакеты с этикеткой и штрихкодом. На фото пакеты по 1 кг.', cards=[('g/shipovnik-packs.jpg','Шиповник','Крупные плоды, пакет 1 кг'),('g/barbaris-packs.jpg','Чёрный барбарис','Сушёный, пакет 1 кг'),('items/apple.webp','Сушёные яблоки','Ломтики, фасовка от 200 г до 5 кг')]),
-    acc='шиповник, барбарис и яблоки', menu='Шиповник', img='g/shipovnik-hero.jpg', fig='photo',
+  dict(slug='shipovnik', show=dict(h='Шиповник, барбарис и яблоки', p='Шиповник и барбарис фасуем в пакеты с этикеткой и штрихкодом, от 200 г до 5 кг.', cards=[('cat/shipovnik-1.webp','Шиповник','Целые плоды, пакет 200 г'),('g/barbaris-packs.jpg','Чёрный барбарис','Сушёный, пакет 1 кг'),('items/apple.webp','Сушёные яблоки','Ломтики, фасовка от 200 г до 5 кг')]),
+    acc='шиповник, барбарис и яблоки', menu='Шиповник', img='cat/shipovnik-cut.webp', fig='cut',
     title='Шиповник, чёрный барбарис и сушёные яблоки оптом',
     desc='Шиповник, чёрный барбарис и сушёные яблоки оптом из Таджикистана для чая, приправ, компотов и смесей. Фасовка от 200 г до 5 кг.',
     h1='Шиповник, барбарис и сушёные яблоки оптом',
@@ -101,8 +102,8 @@ PRODUCTS = [
     faq=[('Какая фасовка у шиповника, барбариса и яблок?','От 200 г до 5 кг. Вес пакетов указываем в прайсе.'),
          ('Для чего подходит чёрный барбарис?','Для кулинарии и производства приправ: у него кисло-сладкий вкус.')],
     photo=('kat-shipovnik.jpg','Шиповник и барбарис в фасовке Канибадама')),
-  dict(slug='kompot', show=dict(h='Из чего собираем смесь', p='В смесь идут сухофрукты и ягоды завода. Пропорции подбираем под вашу рецептуру.', cards=[('g/kompot-mix.jpg','Смесь для компота','Сухофрукты и ягоды в одном пакете')]),
-    acc='компотные смеси', menu='Компотные смеси', img='mix.jpg', fig='photo',
+  dict(slug='kompot', show=None,
+    acc='компотные смеси', menu='Компотные смеси', img='cat/kompot-cut.webp', fig='cut',
     title='Смесь для компота оптом из Таджикистана',
     desc='Смесь сухофруктов для компота оптом: состав и фасовку собираем под сеть или оптового покупателя. 200 г, 500 г, 1 кг, 5 кг.',
     h1='Смесь сухофруктов для&nbsp;компота оптом',
@@ -152,6 +153,8 @@ PRODUCTS = [
 ]
 
 def esc(s): return html.escape(s, quote=True)
+
+CAT_H = {'kuraga':'Курага в фасовке завода','uryuk':'Урюк в фасовке завода','shipovnik':'Шиповник в фасовке завода','kompot':'Компот из сухофруктов в фасовке завода'}
 
 def head(lang, title, desc, url, alts=None, extra=''):
     alt = ''
@@ -205,7 +208,7 @@ def footer_ru():
     <div><h3>Представитель в Казахстане</h3><p class="big"><a href="https://wa.me/{WA}">+7 707 039 5167</a><br><a href="mailto:info@artifact-cis.com">info@artifact-cis.com</a></p><p>Artifact Agency, Алматы</p></div>
   </div>
   <p class="fine">Консервный завод в Канибадаме работает с 25 августа 1929 года. Производство сертифицировано по HACCP и ISO 22000.</p>
-  <p class="fine">Фото цеха, сушки и товара в пакетах: ООО «Канибадам». Курага и чернослив без фона: Vecteezy. Урюк без фона: Miansari66, Wikimedia Commons, общественное достояние. Сушёные яблоки без фона: Tiia Monto, Wikimedia Commons, CC BY-SA 4.0. Шиповник: Xkmvch, Wikimedia Commons, CC0. Чернослив крупным планом: Emőke Dénes, Wikimedia Commons, CC BY-SA 4.0. Компотная смесь: Unsplash.</p>
+  <p class="fine">Фото цеха, сушки и товара в пакетах: ООО «Канибадам». Курага и чернослив без фона: Vecteezy. Урюк без фона: Miansari66, Wikimedia Commons, общественное достояние. Сушёные яблоки без фона: Tiia Monto, Wikimedia Commons, CC BY-SA 4.0. Чернослив крупным планом: Emőke Dénes, Wikimedia Commons, CC BY-SA 4.0.</p>
 </footer>
 '''
 
@@ -292,6 +295,9 @@ def product_page(p):
         o += '<div class="items">' + ''.join(f'<article><h3>{a}</h3><p>{b}</p></article>' for a, b in p['items']) + '</div>\n'
         o += '<dl class="rows" style="margin-top:36px">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in p['rows']) + '</dl>\n'
     o += f'<p class="note">{p["aside"]}</p>\n</section>\n'
+    cr = catalog.rows(p['slug'])
+    if cr:
+        o += f'<section class="catrows">\n<div class="head"><h2>{CAT_H[p["slug"]]}</h2><p>На снимках пакеты, которые завод отгружает сейчас. Пакеты другого веса, до 5 кг, фасуем под заказ.</p></div>\n{cr}</section>\n'
     if p.get('show'):
         o += show_html(p['show'])
     # условия
@@ -370,7 +376,7 @@ L = {
   ask_h='Get the price list', ask_p='Tell us the products, pack size, volume and destination country. Our representative in Kazakhstan (Artifact Agency, Almaty) replies in English and Russian.',
   f_prod='Factory', f_addr='Kanibadam LLC<br>15 Madaniyat St, Kanibadam, Sughd region, Tajikistan', f_rep='Representative in Kazakhstan', f_ru='Русская версия', f_ag='Artifact Agency, Almaty',
   fine='Canning factory in Kanibadam since 25 August 1929. HACCP and ISO 22000 certified.',
-  credits='Photo credits: factory, drying and packed goods, Kanibadam LLC. Dried apricot and prune cutouts, Vecteezy. Uryuk cutout, Miansari66, Wikimedia Commons, public domain. Rose hips, Xkmvch, Wikimedia Commons, CC0. Compote mix, Unsplash.'),
+  credits='Photo credits: factory, drying and packed goods, Kanibadam LLC. Dried apricot and prune cutouts, Vecteezy. Uryuk cutout, Miansari66, Wikimedia Commons, public domain.'),
  'zh': dict(
   title='塔吉克斯坦杏干、干果批发 | Kanibadam 卡尼巴达姆工厂',
   desc='塔吉克斯坦卡尼巴达姆罐头厂，1929年投产，批发杏干、带核杏干（Uryuk）、西梅干、玫瑰果、黑果小檗、苹果干和混合干果，通过HACCP、ISO 22000认证。',
@@ -406,9 +412,9 @@ L = {
   ask_h='索取报价单', ask_p='请告诉我们产品、包装规格、数量和目的国。我们在哈萨克斯坦的代表（Artifact Agency，阿拉木图）用英文和俄文回复。',
   f_prod='工厂', f_addr='Kanibadam有限责任公司<br>塔吉克斯坦 索格德州 卡尼巴达姆市 Madaniyat街15号', f_rep='哈萨克斯坦代表', f_ru='Русская версия', f_ag='Artifact Agency（阿拉木图）',
   fine='卡尼巴达姆罐头厂，1929年8月25日投产。HACCP、ISO 22000认证。',
-  credits='图片来源：车间、烘干和包装产品照片由Kanibadam LLC提供；杏干和西梅干抠图来自Vecteezy；带核杏干抠图：Miansari66，Wikimedia Commons，公有领域；玫瑰果：Xkmvch，Wikimedia Commons，CC0；混合干果：Unsplash。'),
+  credits='图片来源：车间、烘干和包装产品照片由Kanibadam LLC提供；杏干和西梅干抠图来自Vecteezy；带核杏干抠图：Miansari66，Wikimedia Commons，公有领域。'),
 }
-PROD_IMG = ['items/kuraga.webp','items/uryuk.webp','items/prune.webp','g/shipovnik-hero.jpg','mix.jpg','kat-tea-packs.webp']
+PROD_IMG = ['items/kuraga.webp','items/uryuk.webp','items/prune.webp','cat/shipovnik-cut.webp','cat/kompot-cut.webp','kat-tea-packs.webp']
 _kk = os.path.join(os.path.dirname(__file__), 'l_kk.json')
 if os.path.exists(_kk): L['kk'] = json.load(open(_kk, encoding='utf8'))
 ALTS = [('ru', SITE+'/'), ('kk', SITE+'/kk/'), ('en', SITE+'/en/'), ('zh', SITE+'/zh/'), ('x-default', SITE+'/')]
@@ -443,7 +449,9 @@ def lang_page(lang):
 '''
     o += f'<div class="head"><h2>{t["prod_h"]}</h2><p>{t["prod_p"]}</p></div>\n<div class="items">'
     o += ''.join(f'<article><img src="/img/{im}" alt="" loading="lazy" style="height:110px;width:100%;object-fit:contain;margin-bottom:14px"><h3>{a}</h3><p>{b}</p></article>' for (a, b), im in zip(t['prods'], PROD_IMG))
-    o += '</div>\n</section>\n<section class="paper">\n'
+    o += '</div>\n</section>\n'
+    o += catalog.section(lang, link=False, cls='after')
+    o += '<section class="paper">\n'
     o += f'<div class="head"><h2>{t["proc_h"]}</h2><p>{t["proc_p"]}</p></div>\n<div class="trio">'
     pr = t['proc']
     o += ''.join(f'<figure><img src="/img/{f}" alt="{pr[i*2]}" loading="lazy" width="610" height="458"><figcaption><b>{pr[i*2]}</b>{pr[i*2+1]}</figcaption></figure>' for i, (f, _, _) in enumerate(PROCESS))
