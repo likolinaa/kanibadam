@@ -84,10 +84,27 @@ PRODUCTS = [
     sorts_h='Что поставляем', sorts=['Чернослив','Сушёная слива'], pack='Фасовка от 200 г до 5 кг.',
     rows=[('Кому подходит','Рознице, кондитерским производствам, пищевой промышленности.'),
           ('Цена','Указываем в прайсе по позиции, фасовке и объёму.')],
-    aside='В одной поставке с черносливом можно взять <a href="/kuraga/">курагу</a> и <a href="/uryuk/">урюк</a>.',
+    aside='В одной поставке с черносливом можно взять <a href="/izyum/">чёрный изюм</a>, <a href="/kuraga/">курагу</a> и <a href="/uryuk/">урюк</a>.',
     faq=[('Для каких производств подходит чернослив?','Для кондитерских и пищевых производств, а также для розницы: фасуем от 200 г.'),
          ('Сколько стоит чернослив оптом?','Присылаем прайс под ваш запрос: цена зависит от фасовки и объёма.')],
     photo=('prune.jpg','Чернослив крупным планом')),
+  dict(slug='izyum', show=None,
+    acc='изюм', menu='Изюм', img='cat/izyum-wh.webp', fig='photo',
+    title='Чёрный изюм оптом из Таджикистана',
+    desc='Чёрный изюм оптом с завода в Канибадаме. Состав: 100% изюм. Пакеты по 200 г со штрихкодом, срок годности 12 месяцев. Доставка в Казахстан.',
+    h1='Чёрный изюм оптом из&nbsp;Таджикистана',
+    lead='Чёрный изюм с завода в Канибадаме, Согдийская область. Фасуем в пакеты по 200 г для магазинов и сетей, пакеты до 5 кг готовим под заказ.',
+    items=[('Состав','На этикетке: 100% чёрный изюм.'),
+           ('Фасовка','Пакеты по 200 г, на каждом штрихкод. В пакеты другого веса, до 5 кг, фасуем под заказ.'),
+           ('Хранение','В сухом прохладном месте. Срок годности 12 месяцев, он указан на этикетке.')],
+    rows=[('Кому подходит','Рознице, кондитерским производствам, пищевой промышленности.'),
+          ('Подготовка','Перед едой изюм нужно помыть.'),
+          ('Код ТН ВЭД','0806. Для ввоза партии в Казахстан нужен фитосанитарный сертификат.')],
+    aside='Какие ещё бумаги понадобятся на границе, читайте в <a href="/stati/dokumenty-vvoz-kazakhstan/">статье о документах</a>. Вместе с изюмом можно взять <a href="/kuraga/">курагу</a>, <a href="/uryuk/">урюк</a> и <a href="/chernosliv/">чернослив</a>.',
+    faq=[('Какой изюм вы поставляете?','Чёрный. Состав на этикетке: 100% чёрный изюм.'),
+         ('Сколько стоит изюм оптом?','Цена зависит от объёма, фасовки и условий доставки. Напишите в WhatsApp, сколько изюма нужно и в какую страну, и мы пришлём прайс.'),
+         ('Можно взять изюм вместе с курагой?','Да. В одну поставку можно собрать несколько товаров завода.')],
+    photo=None),
   dict(slug='shipovnik', show=dict(h='Шиповник, барбарис и яблоки', p='Шиповник и барбарис фасуем в пакеты с этикеткой и штрихкодом, от 200 г до 5 кг.', cards=[('cat/shipovnik-1.webp','Шиповник','Целые плоды, пакет 200 г'),('g/barbaris-packs.jpg','Чёрный барбарис','Сушёный, пакет 1 кг'),('items/apple.webp','Сушёные яблоки','Ломтики, фасовка от 200 г до 5 кг')]),
     acc='шиповник, барбарис и яблоки', menu='Шиповник', img='cat/shipovnik-wh.webp', fig='photo',
     title='Шиповник, чёрный барбарис и сушёные яблоки оптом',
@@ -154,7 +171,7 @@ PRODUCTS = [
 
 def esc(s): return html.escape(s, quote=True)
 
-CAT_H = {'kuraga':'Курага в фасовке завода','uryuk':'Урюк в фасовке завода','shipovnik':'Шиповник в фасовке завода','kompot':'Компот из сухофруктов в фасовке завода'}
+CAT_H = {'kuraga':'Курага в фасовке завода','uryuk':'Урюк в фасовке завода','izyum':'Изюм в фасовке завода','shipovnik':'Шиповник в фасовке завода','kompot':'Компот из сухофруктов в фасовке завода'}
 
 def head(lang, title, desc, url, alts=None, extra=''):
     alt = ''
@@ -176,7 +193,7 @@ def head(lang, title, desc, url, alts=None, extra=''):
 <meta name="theme-color" content="#1A1A1A">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{og_loc}">
-<meta property="og:site_name" content="Канибадам · Kanibadam">
+<meta property="og:site_name" content="Tajikfruit">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -192,7 +209,7 @@ def topbar_ru(active=None):
     nav = ''.join(f'<a href="/{p["slug"]}/"{" aria-current=page" if p["slug"]==active else ""}>{p.get("nav", p["menu"])}</a>' for p in PRODUCTS)
     nav += f'<a class="jn" href="/stati/"{" aria-current=page" if active=="stati" else ""}>Журнал</a>'
     return f'''<header class="top">
-  <a class="mark" href="/">Канибадам<small>сухофрукты оптом</small></a>
+  <a class="mark" href="/">Канибадам<small>Tajikfruit</small></a>
   <nav>{nav}</nav>
   <div class="right"><span class="lang"><a href="/kk/" hreflang="kk">ҚАЗ</a><a href="/en/" hreflang="en">EN</a><a href="/zh/" hreflang="zh">中文</a></span><a class="wa" href="https://wa.me/{WA}"><i></i>WhatsApp</a></div>
 </header>
@@ -207,7 +224,7 @@ def footer_ru():
     <div><h3>Производство</h3><p>ООО «Канибадам»<br>Таджикистан, Согдийская область, г. Канибадам, ул. Маданият, 15</p><p><a href="/stati/">Журнал о сухофруктах</a></p><p><a href="/kk/">Қазақша</a> · <a href="/en/">English</a> · <a href="/zh/">中文</a></p></div>
     <div><h3>Представитель в Казахстане</h3><p class="big"><a href="https://wa.me/{WA}">+7 707 039 5167</a><br><a href="mailto:info@artifact-cis.com">info@artifact-cis.com</a></p><p>Artifact Agency, Алматы</p></div>
   </div>
-  <p class="fine">Консервный завод в Канибадаме работает с 25 августа 1929 года. Производство сертифицировано по HACCP и ISO 22000.</p>
+  <p class="fine">Tajikfruit: сухофрукты завода «Канибадам» для оптовых покупателей. Консервный завод в Канибадаме работает с 25 августа 1929 года. Производство сертифицировано по HACCP и ISO 22000.</p>
   <p class="fine">Фото цеха, сушки и товара в пакетах: ООО «Канибадам». Курага и чернослив без фона: Vecteezy. Урюк без фона: Miansari66, Wikimedia Commons, общественное достояние. Сушёные яблоки без фона: Tiia Monto, Wikimedia Commons, CC BY-SA 4.0. Чернослив крупным планом: Emőke Dénes, Wikimedia Commons, CC BY-SA 4.0.</p>
 </footer>
 '''
@@ -266,8 +283,8 @@ def product_page(p):
             {'@type':'ListItem','position':2,'name':name_plain,'item':url}]},
         {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':strip_tags(a)}} for q,a in faq]},
         {'@type':'WebPage','name':p['title'],'url':url,'inLanguage':'ru','about':name_plain,
-         'publisher':{'@type':'Organization','name':'ООО «Канибадам»','url':SITE+'/'}}]})
-    o = head('ru', p['title'] + ' | Канибадам', p['desc'], url, extra=schema)
+         'publisher':{'@type':'Organization','name':'ООО «Канибадам»','alternateName':'Tajikfruit','url':SITE+'/'}}]})
+    o = head('ru', p['title'] + ' | Tajikfruit', p['desc'], url, extra=schema)
     o += topbar_ru(p['slug'])
     req = wa(f'Здравствуйте! Хотим купить {p["acc"]} оптом. Пришлите, пожалуйста, прайс.')
     alt = name_plain
@@ -343,7 +360,7 @@ if __name__ == '__main__':
 # ---------- языковые версии ----------
 L = {
  'en': dict(
-  title='Wholesale Dried Apricots and Dried Fruit from Tajikistan | Kanibadam',
+  title='Wholesale Dried Apricots and Dried Fruit from Tajikistan | Tajikfruit',
   desc='Wholesale dried apricots, uryuk, prunes, rose hips, barberry and compote mixes from a factory in Kanibadam, Tajikistan, est. 1929. HACCP, ISO 22000.',
   mark='Kanibadam', marksub='dried fruit wholesale', crumbs='Kanibadam, Tajikistan',
   h1='Wholesale dried fruit from&nbsp;Tajikistan',
@@ -378,7 +395,7 @@ L = {
   fine='Canning factory in Kanibadam since 25 August 1929. HACCP and ISO 22000 certified.',
   credits='Photo credits: factory, drying and packed goods, Kanibadam LLC. Dried apricot and prune cutouts, Vecteezy. Uryuk cutout, Miansari66, Wikimedia Commons, public domain.'),
  'zh': dict(
-  title='塔吉克斯坦杏干、干果批发 | Kanibadam 卡尼巴达姆工厂',
+  title='塔吉克斯坦杏干、干果批发 | Tajikfruit 卡尼巴达姆工厂',
   desc='塔吉克斯坦卡尼巴达姆罐头厂，1929年投产，批发杏干、带核杏干（Uryuk）、西梅干、玫瑰果、黑果小檗、苹果干和混合干果，通过HACCP、ISO 22000认证。',
   mark='Kanibadam', marksub='塔吉克斯坦干果批发', crumbs='塔吉克斯坦 · 卡尼巴达姆',
   h1='塔吉克斯坦干果批发',

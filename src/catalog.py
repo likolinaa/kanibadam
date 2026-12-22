@@ -36,7 +36,7 @@ SKUS = [
       en=('“Boboi” uryuk','Unpitted · 200 g bag'),
       zh=('“Boboi”带核杏干','带核 · 200克袋装'),
       kk=('Урюк «Бобои»','Сүйегімен · 200 г қаптама')),
- dict(id='izyum', page=None, lab='Мавизи сиёҳ',
+ dict(id='izyum', page='izyum', lab='Мавизи сиёҳ',
       imgs=[('izyum-1.webp','pack'),('izyum-2.webp','pile'),('izyum-3.webp','pile'),('izyum-4.webp','close')],
       ru=('Изюм чёрный','Пакет 200 г'),
       en=('Black raisins','200 g bag'),

@@ -10,12 +10,11 @@ ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 LANGS = ['en', 'zh', 'kk']
 
 # Ссылки на страницы, которые есть только по-русски: в переводах оставляем текст без ссылки.
-RU_ONLY = 'kuraga|uryuk|chernosliv|shipovnik|kompot|chai|specii|konservy'
+RU_ONLY = 'kuraga|uryuk|chernosliv|izyum|shipovnik|kompot|chai|specii|konservy'
 
 # (русский, English, 中文, қазақша). Длинные строки заменяются раньше коротких.
 T = [
  # шапка
- ('сухофрукты оптом', 'dried fruit wholesale', '干果批发', 'көтерме кептірілген жеміс'),
  ('Ассортимент', 'Products', '产品', 'Тауарлар'),
  ('Как готовим', 'How we make it', '生产流程', 'Өндіріс'),
  ('>Условия<', '>Terms<', '>合作条件<', '>Шарттар<'),
@@ -80,6 +79,7 @@ T = [
   '玫瑰果用于花果茶和饮品，黑果小檗用于烹饪和调味，苹果干用于煮水饮品和甜点。',
   'Итмұрын шай мен сусындарға, қара бөріқарақат тағам мен дәмдеуіштерге, кептірілген алма компот пен десерттерге арналған.'),
  ('Чёрный изюм завода в Канибадаме', 'Black raisins from the Kanibadam factory', '卡尼巴达姆工厂的黑葡萄干', 'Канибадам зауытының қара мейізі'),
+ ('>Изюм<', '>Raisins<', '>葡萄干<', '>Мейіз<'),
  ('Слива, чернослив, изюм', 'Dried plums, prunes, raisins', '李子干、西梅干、葡萄干', 'Алхоры, қара өрік, мейіз'),
  ('Для розницы, кондитерского производства и пищевой промышленности. Чёрный изюм фасуем в пакеты по 200 г.',
   'For retail, confectionery and the food industry. We pack black raisins in 200 g bags.',
@@ -230,11 +230,16 @@ T = [
   'A canning factory in Kanibadam, Sughd region, Tajikistan. It has operated since 25 August 1929 and is now Kanibadam LLC. We sort, process, dry and pack dried fruit at our own plant and buy raw fruit from vetted farmers in the region.',
   '位于塔吉克斯坦索格德州卡尼巴达姆市的罐头厂，1929年8月25日投产，现为Kanibadam有限责任公司。干果的分拣、加工、烘干和包装都在自有工厂完成，原料采购自当地经过筛选的农户。',
   'Тәжікстанның Соғды облысы, Канибадамдағы консерві зауыты. Зауыт 1929 жылғы 25 тамыздан бері жұмыс істейді, қазір бұл «Канибадам» ЖШС. Кептірілген жемістерді сұрыптау, өңдеу, кептіру және қаптау өз өндірісімізде жүреді, шикізатты өңірдің сенімді фермерлерінен аламыз.'),
+ ('Что такое Tajikfruit?', 'What is Tajikfruit?', 'Tajikfruit是什么？', 'Tajikfruit деген не?'),
+ ('Под этим названием сухофрукты завода «Канибадам» продаются оптом на нашем сайте и на торговых площадках. С покупателями работает представитель завода в Казахстане, Artifact Agency.',
+  'Dried fruit from the Kanibadam factory is sold wholesale under this name on our website and on B2B marketplaces. Buyers deal with the factory\'s representative in Kazakhstan, Artifact Agency.',
+  '卡尼巴达姆工厂的干果以Tajikfruit这一名称在本网站和各贸易平台上批发销售。采购事宜由工厂驻哈萨克斯坦代表Artifact Agency负责对接。',
+  '«Канибадам» зауытының кептірілген жемістері біздің сайтта және сауда алаңдарында осы атаумен көтерме сатылады. Сатып алушылармен зауыттың Қазақстандағы өкілі Artifact Agency жұмыс істейді.'),
  ('Какие сухофрукты вы продаёте оптом?', 'Which dried fruit do you sell wholesale?', '批发哪些干果？', 'Қандай кептірілген жемістерді көтерме сатасыздар?'),
- ('Курагу, урюк, чернослив и сушёную сливу, шиповник, чёрный барбарис и сушёные яблоки, смеси для компота. Кроме сухофруктов поставляем консервы, специи и чай NISSA TEA.',
-  'Dried apricots, uryuk, prunes and dried plums, rose hips, black barberry and dried apples, and compote mixes. Besides dried fruit we supply canned goods, spices and NISSA TEA.',
-  '杏干、带核杏干、西梅干和李子干、玫瑰果、黑果小檗和苹果干，以及煮水干果混合装。除干果外，还供应罐头、香料和NISSA TEA茶。',
-  'Курага, урюк, қара өрік пен кептірілген алхоры, итмұрын, қара бөріқарақат пен кептірілген алма, компот қоспалары. Кептірілген жемістерден бөлек консервілер, дәмдеуіштер және NISSA TEA шайын жеткіземіз.'),
+ ('Курагу, урюк, чернослив, сушёную сливу, чёрный изюм, шиповник, чёрный барбарис, сушёные яблоки и смеси для компота. Кроме сухофруктов поставляем консервы, специи и чай NISSA TEA.',
+  'Dried apricots, uryuk, prunes, dried plums, black raisins, rose hips, black barberry, dried apples and compote mixes. Besides dried fruit we supply canned goods, spices and NISSA TEA.',
+  '杏干、带核杏干、西梅干和李子干、黑葡萄干、玫瑰果、黑果小檗和苹果干，以及煮水干果混合装。除干果外，还供应罐头、香料和NISSA TEA茶。',
+  'Курага, урюк, қара өрік пен кептірілген алхоры, қара мейіз, итмұрын, қара бөріқарақат пен кептірілген алма, компот қоспалары. Кептірілген жемістерден бөлек консервілер, дәмдеуіштер және NISSA TEA шайын жеткіземіз.'),
  ('Какая фасовка?', 'What pack sizes do you offer?', '有哪些包装规格？', 'Қаптамасы қандай?'),
  ('Какая минимальная партия?', 'What is the minimum lot?', '最小订货量是多少？', 'Ең аз партия қанша?'),
  ('В какой валюте прайс?', 'Which currency is the price list in?', '报价用什么货币？', 'Баға тізімі қай валютада?'),
@@ -284,7 +289,7 @@ T = [
 IDX = {'en': 1, 'zh': 2, 'kk': 3}
 LOCALE = {'en': 'en_US', 'zh': 'zh_CN', 'kk': 'kk_KZ'}
 SWITCH = [('ru', '/', 'RU', 'Русский'), ('kk', '/kk/', 'ҚАЗ', 'Қазақша'), ('en', '/en/', 'EN', 'English'), ('zh', '/zh/', '中文', '中文')]
-ORG = {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Kanibadam LLC (ООО «Канибадам»)', 'url': SITE + '/',
+ORG = {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Kanibadam LLC (ООО «Канибадам»)', 'alternateName': ['Tajikfruit', 'Kanibadam'], 'url': SITE + '/',
        'logo': SITE + '/img/og.jpg', 'description': 'Wholesale dried fruit from a cannery in Kanibadam, Tajikistan, in operation since 25 August 1929.',
        'address': {'@type': 'PostalAddress', 'streetAddress': '15 Madaniyat St', 'addressLocality': 'Kanibadam', 'addressRegion': 'Sughd', 'addressCountry': 'TJ'},
        'contactPoint': {'@type': 'ContactPoint', 'telephone': '+77070395167', 'email': 'info@artifact-cis.com', 'contactType': 'sales', 'availableLanguage': ['en', 'ru']}}
@@ -303,6 +308,8 @@ def build(lang):
     t = L[lang]; url = f'{SITE}/{lang}/'
     # каталог фасовки на нужном языке
     s = re.sub(r'<!--catalog-->.*?<!--/catalog-->', lambda m: '<!--catalog-->\n' + catalog.section(lang, link=False) + '<!--/catalog-->', s, flags=re.S)
+    # имя сайта Google читает только на главной домена
+    s = re.sub(r'<script type="application/ld\+json">\{"@context":"https://schema.org","@type":"WebSite".*?</script>\n', '', s, count=1)
     # шапка документа
     s = sub1(s, '<html lang="ru"', f'<html lang="{lang}"', lang)
     s = re.sub(r'<title>.*?</title>', '<title>' + html.escape(t['title']) + '</title>', s, count=1)

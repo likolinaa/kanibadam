@@ -339,7 +339,7 @@ def article_page(a):
          'author': {'@type': 'Organization', 'name': 'ООО «Канибадам»', 'url': SITE + '/'},
          'publisher': {'@type': 'Organization', 'name': 'ООО «Канибадам»', 'url': SITE + '/'},
          'citation': [u for _, u in a['sources']]}]})
-    o = head('ru', a['title'] + ' | Канибадам', a['desc'], url, extra=schema)
+    o = head('ru', a['title'] + ' | Tajikfruit', a['desc'], url, extra=schema)
     o += MO + topbar_ru('stati')
     req = wa(a['ask'])
     short = ''.join(f'<div><dt>{t}</dt><dd>{d}</dd></div>' for t, d in a['short'])
@@ -382,7 +382,7 @@ def index_page():
     url = SITE + '/stati/'
     arts = list(reversed(ARTICLES))
     upd = max(ARTICLES, key=lambda x: x['date'])['date_ru']
-    o = head('ru', 'Журнал о сухофруктах из Таджикистана: рынок, сорта, документы | Канибадам',
+    o = head('ru', 'Журнал о сухофруктах из Таджикистана: рынок, сорта, документы | Tajikfruit',
              'Журнал завода «Канибадам» для оптовых покупателей в Казахстане: рынок и сорта кураги, приёмка партии, документы для ввоза, дорога фуры.', url,
              extra=ld({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Журнал о сухофруктах из Таджикистана', 'url': url, 'inLanguage': 'ru',
                        'hasPart': [{'@type': 'Article', 'headline': a['title'], 'url': f'{SITE}/stati/{a["slug"]}/'} for a in arts]}))
