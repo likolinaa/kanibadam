@@ -482,4 +482,6 @@ def lang_page(lang):
     return url
 
 if __name__ == '__main__':
-    for lg in L: print(lang_page(lg))
+    # Главные EN, ZH, KK теперь собирает src/home_i18n.py из русской главной.
+    # lang_page() оставлен как запасной вариант, здесь его не вызываем.
+    pass
